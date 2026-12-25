@@ -188,7 +188,6 @@ export default function Home() {
               className="border border-black border-t-4 border-t-blue-950 bg-white p-6 transition hover:bg-gray-100"
             >
               <h3 className="text-2xl font-black">{project.name}</h3>
-              {"subtitle" in project && <p className="mt-2 font-medium">{project.subtitle[lang]}</p>}
               {"video" in project && (
                 <video
                   aria-label={lang === "ja" ? "nigeyoのデモ動画" : "nigeyo demo video"}
@@ -202,12 +201,12 @@ export default function Home() {
                 </video>
               )}
               {"slideDeck" in project && (
-                <>
-                  <SlideViewer deck={project.slideDeck} title={project.name} lang={lang} />
-                  <a href="/nigeyo-slides.pdf" className="mt-2 inline-block text-sm font-bold underline">
-                    {lang === "ja" ? "発表資料のPDF" : "Presentation PDF (Japanese)"}
-                  </a>
-                </>
+                <SlideViewer deck={project.slideDeck} title={project.name} lang={lang} />
+              )}
+              {"slidesPdf" in project && (
+                <a href={project.slidesPdf} className="mt-2 inline-block text-sm font-bold underline">
+                  {lang === "ja" ? "発表資料のPDF" : "Presentation PDF (Japanese)"}
+                </a>
               )}
               <ul className="mt-5 space-y-3 text-black">
                 {(lang === "ja" ? project.ja : project.en).map((point) => (
@@ -217,14 +216,6 @@ export default function Home() {
                   </li>
                 ))}
               </ul>
-              {"achievements" in project && (
-                <div className="mt-5">
-                  <h4 className="font-bold">{lang === "ja" ? "主な実績" : "Achievements"}</h4>
-                  <ul className="mt-2 list-disc space-y-1 pl-5">
-                    {project.achievements[lang].map((result) => <li key={result}>{result}</li>)}
-                  </ul>
-                </div>
-              )}
               <div className="mt-5 flex flex-wrap gap-2">
                 {project.tags.map((tag) => (
                   <span
@@ -275,6 +266,18 @@ export default function Home() {
                 ))}
               </ul>
               {"photos" in item && item.photos && <ProjectPhotos files={item.photos} lang={lang} />}
+              {"siteUrl" in item && item.siteUrl && (
+                <a href={item.siteUrl} target="_blank" rel="noreferrer"
+                  className="mt-5 mr-4 inline-block text-sm font-bold text-blue-950 underline underline-offset-4">
+                  {lang === "ja" ? "Loop2Lifeのサイトを見る ↗" : "Visit the Loop2Life website ↗"}
+                </a>
+              )}
+              {"repoUrl" in item && item.repoUrl && (
+                <a href={item.repoUrl} target="_blank" rel="noreferrer"
+                  className="mt-5 inline-block text-sm font-bold text-blue-950 underline underline-offset-4">
+                  {lang === "ja" ? "リポジトリを見る ↗" : "View repository ↗"}
+                </a>
+              )}
             </TimelineItem>
           ))}
         </Timeline>
@@ -456,7 +459,6 @@ const photoLabels: Record<string, [string, string]> = {
   "loop2life-workshop.jpg": ["プラスチックを使った体験活動", "Hands-on activity with reused plastic"],
   "loop2life-classroom.jpg": ["ラオスの学校でのLoop2Life授業", "Loop2Life session at a school in Laos"],
   "loop2life-kit.jpg": ["ワークショップの教材キット", "Workshop materials kit"],
-  "aus-archive.webp": ["AUSアーカイブに掲載したプロジェクトの写真", "Photo from a project in the AUS archive"],
   "aus-event.jpg": ["AUSの会場", "Venue of the Asian Undergraduate Symposium"],
   "aus-presentation.jpg": ["AUSでのプロジェクト発表", "Project presentation at the Asian Undergraduate Symposium"],
   "line-yahoo.jpg": ["LINEヤフーのオフィスにて", "At the LY Corporation office"],
@@ -495,6 +497,8 @@ function ExperienceCard({
     siteUrl?: string;
     slideDeck?: Deck;
     photo?: string;
+    photos?: string[];
+    achievements?: string[];
   };
   lang: Lang;
 }) {
@@ -519,6 +523,14 @@ function ExperienceCard({
         ))}
       </ul>
 
+      {item.achievements && (
+        <div className="mt-5">
+          <h4 className="font-bold">{lang === "ja" ? "主な実績" : "Achievements"}</h4>
+          <ul className="mt-2 list-disc space-y-1 pl-5">
+            {item.achievements.map((result) => <li key={result}>{result}</li>)}
+          </ul>
+        </div>
+      )}
       <div className="mt-5 flex flex-wrap gap-2">
         {item.tags.map((tag) => (
           <span
@@ -532,6 +544,7 @@ function ExperienceCard({
       {item.slideDeck && (
         <SlideViewer deck={item.slideDeck} title={item.role} lang={lang} />
       )}
+      {item.photos && <ProjectPhotos files={item.photos} lang={lang} />}
       {item.photo && <ProjectPhotos files={[item.photo]} lang={lang} />}
     </article>
   );
