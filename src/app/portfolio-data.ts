@@ -216,7 +216,7 @@ awards: [
   {
     title: "JPHACKS 2026 Innovator認定 — nigeyo（Team WoS）",
     period: "2026年",
-    body: "地震・津波時の行動案内をロック画面に表示するiOSアプリ「nigeyo」でInnovator認定を取得。",
+    body: "地震・津波時の行動案内をロック画面に表示するiOSアプリ「nigeyo」でInnovator認定と株式会社TKC企業賞を受賞。名古屋会場では26チーム中、オーディエンス投票2位。",
   },
   {
     title: "応用情報技術者試験 合格",
@@ -454,7 +454,7 @@ awards: [
       {
         title: "JPHACKS 2026 — Innovator Recognition (nigeyo, Team WoS)",
         period: "2026",
-        body: "Received Innovator recognition for nigeyo, an iOS app providing lock-screen guidance for earthquake and tsunami response.",
+        body: "Received Innovator recognition and the TKC Corporation Sponsor Award for nigeyo. Placed second in the audience vote among 26 teams at the Nagoya venue.",
       },
       {
         title: "Applied Information Technology Engineer Examination",
@@ -544,8 +544,20 @@ export const projects = [
     video: true,
     photos: ["nigeyo-stage.jpg", "nigeyo-award.jpg"],
     url: "https://github.com/wos-team/nigeyo",
-    ja: ["在留外国人向けにピクトグラムと日本語・英語・韓国語の案内、Live Activityで地震・津波の初動と避難を支援するiPhoneアプリをチームで開発", "JPHACKS 2026 Innovator認定。名古屋会場の26チーム中、オーディエンス投票で2位"],
-    en: ["A team-built iPhone app supporting foreign residents with earthquake and tsunami response and evacuation through pictograms, Japanese, English and Korean guidance, and Live Activities", "Received JPHACKS 2026 Innovator recognition and placed 2nd in the audience vote among 26 teams at the Nagoya venue"],
+    ja: [
+      "日本の地震に関する知識や避難経験が十分でない外国人留学生に着目し、言語や文化の違いを越えて、地震発生時に必要な行動を学べる防災・避難訓練アプリ「nigeyo」をチームで企画・開発しました。",
+      "身近な社会課題の発見から、ユーザー視点での解決策の立案、プロダクト開発、プレゼンテーションまで一貫して取り組みました。",
+      "ピクトグラムと日本語・英語・韓国語の案内を使い、Live Activityで地震・津波時の初動をロック画面に表示します。",
+    ],
+    en: [
+      "Our team designed and built nigeyo, a disaster readiness and evacuation training app for international students who may have limited experience with earthquakes and evacuation in Japan.",
+      "I worked on the project from identifying the local problem and designing a solution around users' needs through development and presentation.",
+      "The app uses pictograms and guidance in Japanese, English, and Korean, with Live Activities that show what to do in an earthquake or tsunami on the lock screen.",
+    ],
+    achievements: {
+      ja: ["JPHACKS 2026 Innovator認定", "名古屋会場26チーム中、オーディエンス投票2位", "株式会社TKC企業賞受賞"],
+      en: ["JPHACKS 2026 Innovator recognition", "Second in the audience vote among 26 teams at the Nagoya venue", "TKC Corporation Sponsor Award"],
+    },
     tags: ["Swift", "SwiftUI", "Live Activities", "Hackathon"],
   },
   {

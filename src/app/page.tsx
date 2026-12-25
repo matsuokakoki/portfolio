@@ -217,6 +217,14 @@ export default function Home() {
                   </li>
                 ))}
               </ul>
+              {"achievements" in project && (
+                <div className="mt-5">
+                  <h4 className="font-bold">{lang === "ja" ? "主な実績" : "Achievements"}</h4>
+                  <ul className="mt-2 list-disc space-y-1 pl-5">
+                    {project.achievements[lang].map((result) => <li key={result}>{result}</li>)}
+                  </ul>
+                </div>
+              )}
               <div className="mt-5 flex flex-wrap gap-2">
                 {project.tags.map((tag) => (
                   <span
