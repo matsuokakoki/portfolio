@@ -3,7 +3,9 @@
 import Image from "next/image";
 import { useRef, useState } from "react";
 
-type Deck = "hayo" | "attendance";
+export type Deck = "hayo" | "attendance" | "nigeyo";
+
+const slideCounts: Record<Deck, number> = { hayo: 9, attendance: 17, nigeyo: 22 };
 
 export function SlideViewer({
   deck,
@@ -14,10 +16,9 @@ export function SlideViewer({
   title: string;
   lang: "ja" | "en";
 }) {
-  const dialogRef = useRef<HTMLDialogElement>(null);
   const touchStart = useRef<number | null>(null);
   const [page, setPage] = useState(1);
-  const total = deck === "hayo" ? 9 : 17;
+  const total = slideCounts[deck];
   const isJapanese = lang === "ja";
 
   const move = (direction: number) => {
@@ -25,97 +26,71 @@ export function SlideViewer({
   };
 
   return (
-    <>
-      <button
-        type="button"
-        onClick={() => dialogRef.current?.showModal()}
-        aria-haspopup="dialog"
-        className="mt-5 inline-flex items-center gap-2 border border-black/40 bg-white px-3 py-2 text-sm font-bold text-black transition hover:border-blue-950 hover:bg-blue-950/5"
-      >
-        {isJapanese ? "説明スライドを見る" : "View presentation slides"}
-        <span aria-hidden="true">↗</span>
-      </button>
-
-      <dialog
-        ref={dialogRef}
-        aria-label={`${title} ${isJapanese ? "説明スライド" : "presentation slides"}`}
-        onClose={() => setPage(1)}
-        onKeyDown={(event) => {
-          if (event.key === "ArrowLeft") move(-1);
-          if (event.key === "ArrowRight") move(1);
+    <section
+      aria-label={`${title} ${isJapanese ? "説明スライド" : "presentation slides"}`}
+      tabIndex={0}
+      onKeyDown={(event) => {
+        if (event.target !== event.currentTarget) return;
+        if (event.key === "ArrowLeft") move(-1);
+        if (event.key === "ArrowRight") move(1);
+      }}
+      className="mt-5 overflow-hidden border border-black/20 bg-white"
+    >
+      <p className="border-b border-black/10 px-3 py-2 text-sm font-bold">
+        {isJapanese ? "発表スライド" : deck === "nigeyo" ? "Presentation slides (Japanese)" : "Presentation slides"}
+      </p>
+      <div
+        className="bg-gray-100"
+        onTouchStart={(event) => {
+          touchStart.current = event.touches[0]?.clientX ?? null;
         }}
-        className="max-h-[92vh] w-[min(96vw,1100px)] max-w-none overflow-y-auto border-2 border-blue-950 bg-white p-0 text-black backdrop:bg-black/75"
+        onTouchEnd={(event) => {
+          if (touchStart.current === null) return;
+          const delta = event.changedTouches[0]?.clientX - touchStart.current;
+          if (Math.abs(delta) > 55) move(delta < 0 ? 1 : -1);
+          touchStart.current = null;
+        }}
       >
-        <div className="flex items-center justify-between gap-4 border-b border-black/10 px-4 py-3 sm:px-6">
-          <div>
-            <p className="text-xs font-black uppercase tracking-[0.2em] text-blue-950">
-              {isJapanese ? "説明スライド" : "Presentation slides"}
-            </p>
-            <h3 className="mt-1 text-base font-bold sm:text-lg">{title}</h3>
-          </div>
-          <button
-            type="button"
-            onClick={() => dialogRef.current?.close()}
-            aria-label={isJapanese ? "閉じる" : "Close"}
-            className="border border-black px-3 py-2 text-sm font-bold transition hover:bg-gray-100"
-          >
-            ✕
-          </button>
-        </div>
+        <Image
+          src={`/slides/${deck}${isJapanese || deck === "nigeyo" ? "" : "-en"}/${String(page).padStart(2, "0")}.jpg`}
+          width={1600}
+          height={900}
+          sizes="(max-width: 767px) 90vw, (max-width: 1280px) 45vw, 560px"
+          alt={`${title} — ${isJapanese ? "スライド" : "slide"} ${page}/${total}`}
+          className="aspect-video h-auto w-full object-contain"
+        />
+      </div>
 
-        <div
-          className="bg-gray-100"
-          onTouchStart={(event) => {
-            touchStart.current = event.touches[0]?.clientX ?? null;
-          }}
-          onTouchEnd={(event) => {
-            if (touchStart.current === null) return;
-            const delta = event.changedTouches[0]?.clientX - touchStart.current;
-            if (Math.abs(delta) > 55) move(delta < 0 ? 1 : -1);
-            touchStart.current = null;
-          }}
+      <div className="flex items-center gap-3 border-t border-black/10 px-4 py-3 sm:px-6">
+        <button
+          type="button"
+          onClick={() => move(-1)}
+          disabled={page === 1}
+          className="border border-black px-3 py-2 text-sm font-bold disabled:cursor-not-allowed disabled:opacity-40"
         >
-          <Image
-            src={`/slides/${deck}${isJapanese ? "" : "-en"}/${String(page).padStart(2, "0")}.jpg`}
-            width={1600}
-            height={900}
-            sizes="(max-width: 1100px) 96vw, 1100px"
-            alt={`${title} — ${isJapanese ? "スライド" : "slide"} ${page}/${total}`}
-            className="mx-auto h-auto max-h-[calc(92vh-185px)] w-full object-contain"
+          {isJapanese ? "前へ" : "Previous"}
+        </button>
+        <label className="min-w-0 flex-1">
+          <span className="sr-only">{isJapanese ? "ページを選ぶ" : "Choose slide"}</span>
+          <input
+            type="range"
+            min={1}
+            max={total}
+            value={page}
+            onChange={(event) => setPage(Number(event.target.value))}
+            className="w-full accent-blue-950"
           />
-        </div>
-
-        <div className="flex items-center gap-3 border-t border-black/10 px-4 py-3 sm:px-6">
-          <button
-            type="button"
-            onClick={() => move(-1)}
-            disabled={page === 1}
-            className="border border-black px-3 py-2 text-sm font-bold disabled:cursor-not-allowed disabled:opacity-40"
-          >
-            {isJapanese ? "前へ" : "Previous"}
-          </button>
-          <label className="min-w-0 flex-1">
-            <span className="sr-only">{isJapanese ? "ページを選ぶ" : "Choose slide"}</span>
-            <input
-              type="range"
-              min={1}
-              max={total}
-              value={page}
-              onChange={(event) => setPage(Number(event.target.value))}
-              className="w-full accent-blue-950"
-            />
-          </label>
-          <span className="shrink-0 text-sm font-bold tabular-nums">{page} / {total}</span>
-          <button
-            type="button"
-            onClick={() => move(1)}
-            disabled={page === total}
-            className="border border-black px-3 py-2 text-sm font-bold disabled:cursor-not-allowed disabled:opacity-40"
-          >
-            {isJapanese ? "次へ" : "Next"}
-          </button>
-        </div>
-      </dialog>
-    </>
+        </label>
+        <span aria-live="polite" className="shrink-0 text-sm font-bold tabular-nums">{page} / {total}</span>
+        <button
+          type="button"
+          onClick={() => move(1)}
+          disabled={page === total}
+          className="border border-black px-3 py-2 text-sm font-bold disabled:cursor-not-allowed disabled:opacity-40"
+        >
+          {isJapanese ? "次へ" : "Next"}
+        </button>
+      </div>
+    </section>
   );
 }

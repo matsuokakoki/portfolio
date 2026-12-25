@@ -91,6 +91,7 @@ education: {
       },
       {
         role: "Software Engineer Intern / インフラ",
+        photo: "line-yahoo.jpg",
         org: "LINEヤフー株式会社",
         period: "2026年8月 – 2026年9月",
         points: [
@@ -133,14 +134,13 @@ education: {
     internationalTitle: "International Experience",
     international: [
       {
-        title: "Asia Undergraduate Summit",
+        title: "Asian Undergraduate Symposium",
+        photos: ["aus-event.jpg", "aus-presentation.jpg"],
         org: "National University of Singapore",
         period: "2026",
         points: [
           "多国籍チームのプロジェクトが、最終発表に進んだ3プロジェクトの1つに選出",
-          "Loop to Lifeを開発し、2026年12月にラオスでの現地実施を予定",
         ],
-        url: "https://matsuokakoki.github.io/looptolife/",
       },
       {
         title: "University of Oregon Short-term Study",
@@ -176,6 +176,7 @@ education: {
 activities: [
   {
     title: "大阪・関西万博 ボランティア",
+    photo: "expo-volunteer.jpg",
     period: "2025年9月",
     body: "大規模な国際イベントの運営を通して、多様な来場者とのコミュニケーションを経験しました。",
   },
@@ -328,6 +329,7 @@ awards: [
       },
       {
         role: "Software Engineer Intern, Infrastructure",
+        photo: "line-yahoo.jpg",
         org: "LINE Yahoo Corporation",
         period: "Aug 2026 – Sep 2026",
         points: [
@@ -370,14 +372,13 @@ awards: [
     internationalTitle: "International Experience",
     international: [
       {
-        title: "Asia Undergraduate Summit",
+        title: "Asian Undergraduate Symposium",
+        photos: ["aus-event.jpg", "aus-presentation.jpg"],
         org: "National University of Singapore",
         period: "2026",
         points: [
           "Our multinational team's project was selected as one of three projects presented at the final stage",
-          "Developing Loop to Life, with field activities planned in Laos in Dec 2026",
         ],
-        url: "https://matsuokakoki.github.io/looptolife/",
       },
       {
         title: "University of Oregon Short-term Study",
@@ -413,6 +414,7 @@ awards: [
     activities: [
       {
         title: "Expo 2025 Osaka Volunteer",
+    photo: "expo-volunteer.jpg",
         period: "sep 2025",
         body: "Experienced communication with diverse people through supporting a large international event.",
       },
@@ -483,6 +485,7 @@ awards: [
 export const projects = [
   {
     name: "Mean-Field MPC for Serverless Workloads",
+    photos: ["mpc-results.png"],
     url: "https://github.com/matsuokakoki/mean-field-mpc",
     ja: [
       "需要予測・mean-fieldモデル・有限サーバーのキューシミュレーションを統合し、バースト性のあるサーバーレスワークロード向けキャパシティ制御を評価。Docker Composeで再現可能な実装を公開",
@@ -522,6 +525,8 @@ export const projects = [
   },
   {
     name: "IFC/BIM LoRA Experiment",
+    publicUrl: "https://zenn.dev/onestruction/articles/70daae53d48f02",
+    publicLabel: { ja: "技術記事を読む", en: "Read the technical article" },
     url: "https://github.com/matsuokakoki/ifc-bim-llm-finetuning",
     ja: [
       "IFC/BIMに関する質問応答を対象にGemma 3 1BをLoRAで追加学習。学習・評価の手順、測定結果、出力例と失敗ケースを公開",
@@ -535,6 +540,9 @@ export const projects = [
   },
   {
     name: "nigeyo",
+    slideDeck: "nigeyo",
+    video: true,
+    photos: ["nigeyo-stage.jpg", "nigeyo-award.jpg"],
     url: "https://github.com/wos-team/nigeyo",
     ja: ["在留外国人向けにピクトグラムと日本語・英語・韓国語の案内、Live Activityで地震・津波の初動と避難を支援するiPhoneアプリをチームで開発", "JPHACKS 2026 Innovator認定。名古屋会場の26チーム中、オーディエンス投票で2位"],
     en: ["A team-built iPhone app supporting foreign residents with earthquake and tsunami response and evacuation through pictograms, Japanese, English and Korean guidance, and Live Activities", "Received JPHACKS 2026 Innovator recognition and placed 2nd in the audience vote among 26 teams at the Nagoya venue"],
@@ -542,7 +550,8 @@ export const projects = [
   },
   {
     name: "Hayo",
-    url: "https://github.com/matsuokakoki/hayo",
+    url: "https://github.com/wos-team/hayo",
+    photos: ["hayo-team.jpg", "hayo-award.jpg"],
     ja: [
       "4人チームで位置共有と写真ミッションを組み合わせた待ち合わせ支援iOSアプリを開発。技術選定を主導し、企画とUX方針の検討にも参加",
       "THE HACK東海予選で4位に入賞。技術とユーザー体験の両面からチームで開発を進めた",
@@ -554,7 +563,9 @@ export const projects = [
     tags: ["iOS", "SwiftUI", "Firebase", "Hackathon"],
   },
   {
-    name: "LLM Benchmark Leaderboard",
+    name: "Construction AI Leaderboard",
+    publicUrl: "https://ai.onestruction.com/leaderboard/ja/",
+    publicLabel: { ja: "リーダーボードを見る", en: "Open the leaderboard" },
     ja: [
       "5つのベンチマークを用いたLLM評価基盤を設計し、GPUクラスタでオープンウェイトモデルを評価",
       "APIモデルとオープンモデルの評価フローや結果管理を設計。1,000件超のタスクについてトークン使用量と評価コストを試算",
@@ -564,5 +575,36 @@ export const projects = [
       "Designed evaluation and result-management workflows for API and open models, and estimated token usage and cost across more than 1,000 tasks",
     ],
     tags: ["Python", "vLLM", "Hugging Face", "LLM Evaluation"],
+  },
+  {
+    name: "AUS Project Archive",
+    url: "https://github.com/matsuokakoki/aus-project-archive",
+    publicUrl: "https://matsuokakoki.github.io/aus-project-archive/",
+    publicLabel: { ja: "アーカイブを見る", en: "Browse the archive" },
+    photos: ["aus-archive.webp"],
+    ja: ["Asian Undergraduate Symposiumのプロジェクトを、写真や説明とともに一覧で閲覧できるWebアーカイブ。"],
+    en: ["A web archive for browsing Asian Undergraduate Symposium projects with photos and descriptions."],
+    tags: ["Web", "Project Archive", "AUS"],
+  },
+  {
+    name: "Loop2Life",
+    subtitle: { ja: "ラオスにおける国際社会課題解決プロジェクト", en: "A cross-cultural project addressing waste in Laos" },
+    url: "https://github.com/matsuokakoki/looptolife",
+    publicUrl: "https://matsuokakoki.github.io/looptolife/",
+    publicLabel: { ja: "Loop2Lifeのサイトを見る", en: "Visit the Loop2Life website" },
+    photos: ["loop2life-workshop.jpg", "loop2life-classroom.jpg", "loop2life-kit.jpg"],
+    ja: [
+      "シンガポール国立大学（NUS）が主催するAsian Undergraduate Symposium 2026をきっかけに、多国籍チームでラオスの廃棄物問題に取り組むプロジェクト「Loop2Life」を立ち上げました。",
+      "約280名が参加した国際プログラムでピッチ発表Top 3に選出され、その後の助成金選考では採択10チームの一つとなり、7,500シンガポールドルの活動資金を獲得しました。",
+      "ラオスでは、現地の教育機関や関係者と連携し、中高生を対象とした環境教育、廃棄物分別に関するワークショップなどを実施しました。活動は現地のテレビメディアでも紹介されました。",
+      "文化や価値観の異なるメンバーと協働し、社会課題の発見から企画立案、資金獲得、現地での実行までを経験しました。",
+    ],
+    en: [
+      "Our multinational team launched Loop2Life to address waste in Laos through the Asian Undergraduate Symposium 2026, hosted by the National University of Singapore (NUS).",
+      "We reached the top three pitches in a program with about 280 participants and were one of ten teams selected for a grant, securing SGD 7,500 in project funding.",
+      "We worked with local schools and partners in Laos to run environmental education and waste sorting workshops for secondary school students. Local television covered the activities.",
+      "Working across cultures, I helped take the project from identifying a local issue through planning, securing funding, and carrying out activities in Laos.",
+    ],
+    tags: ["Environmental Education", "Laos", "International Collaboration"],
   },
 ] as const;

@@ -4,7 +4,7 @@ import { useState } from "react";
 import type { ReactNode } from "react";
 import Image from "next/image";
 import { content, profile, projects } from "./portfolio-data";
-import { SlideViewer } from "./slide-viewer";
+import { SlideViewer, type Deck } from "./slide-viewer";
 
 type Lang = "ja" | "en";
 
@@ -188,6 +188,27 @@ export default function Home() {
               className="border border-black border-t-4 border-t-blue-950 bg-white p-6 transition hover:bg-gray-100"
             >
               <h3 className="text-2xl font-black">{project.name}</h3>
+              {"subtitle" in project && <p className="mt-2 font-medium">{project.subtitle[lang]}</p>}
+              {"video" in project && (
+                <video
+                  aria-label={lang === "ja" ? "nigeyoのデモ動画" : "nigeyo demo video"}
+                  className="mt-5 aspect-video w-full bg-black"
+                  controls
+                  playsInline
+                  preload="none"
+                  poster="/project-media/nigeyo-poster.jpg"
+                >
+                  <source src="/project-media/nigeyo-demo.mp4" type="video/mp4" />
+                </video>
+              )}
+              {"slideDeck" in project && (
+                <>
+                  <SlideViewer deck={project.slideDeck} title={project.name} lang={lang} />
+                  <a href="/nigeyo-slides.pdf" className="mt-2 inline-block text-sm font-bold underline">
+                    {lang === "ja" ? "発表資料のPDF" : "Presentation PDF (Japanese)"}
+                  </a>
+                </>
+              )}
               <ul className="mt-5 space-y-3 text-black">
                 {(lang === "ja" ? project.ja : project.en).map((point) => (
                   <li key={point} className="flex gap-3 leading-7">
@@ -206,6 +227,13 @@ export default function Home() {
                   </span>
                 ))}
               </div>
+              {"photos" in project && <ProjectPhotos files={project.photos} lang={lang} />}
+              {"publicUrl" in project && (
+                <a href={project.publicUrl} target="_blank" rel="noopener noreferrer"
+                  className="mt-6 mr-3 inline-block border border-black bg-white px-4 py-2 text-sm font-black hover:bg-gray-200">
+                  {project.publicLabel[lang]} ↗
+                </a>
+              )}
               {"url" in project && (
                 <a
                   href={project.url}
@@ -238,16 +266,7 @@ export default function Home() {
                   </li>
                 ))}
               </ul>
-              {"url" in item && (
-                <a
-                  href={item.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="mt-5 inline-block text-sm font-bold text-blue-950 underline underline-offset-4"
-                >
-                  {lang === "ja" ? "Loop2Lifeのサイトを見る ↗" : "Explore Loop2Life ↗"}
-                </a>
-              )}
+              {"photos" in item && item.photos && <ProjectPhotos files={item.photos} lang={lang} />}
             </TimelineItem>
           ))}
         </Timeline>
@@ -262,6 +281,7 @@ export default function Home() {
                 {activity.title}
               </h3>
               <p className="mt-4 leading-8 text-black">{activity.body}</p>
+              {activity.photo && <ProjectPhotos files={[activity.photo]} lang={lang} />}
             </LargeCard>
           ))}
         </div>
@@ -419,6 +439,40 @@ function LargeCard({ children }: { children: ReactNode }) {
   );
 }
 
+const photoLabels: Record<string, [string, string]> = {
+  "mpc-results.png": ["制御方式ごとのp95待ち時間の比較図", "Comparison of p95 waiting times by controller"],
+  "nigeyo-stage.jpg": ["JPHACKSでのnigeyoの発表", "nigeyo presentation at JPHACKS"],
+  "nigeyo-award.jpg": ["JPHACKSのTKC賞授賞式", "TKC award ceremony at JPHACKS"],
+  "hayo-team.jpg": ["THE HACK東海予選でのHayoチーム", "Hayo team at THE HACK Tokai qualifier"],
+  "hayo-award.jpg": ["THE HACK東海ブロック第4位の賞状", "Fourth-place certificate from THE HACK Tokai"],
+  "loop2life-workshop.jpg": ["プラスチックを使った体験活動", "Hands-on activity with reused plastic"],
+  "loop2life-classroom.jpg": ["ラオスの学校でのLoop2Life授業", "Loop2Life session at a school in Laos"],
+  "loop2life-kit.jpg": ["ワークショップの教材キット", "Workshop materials kit"],
+  "aus-archive.webp": ["AUSアーカイブに掲載したプロジェクトの写真", "Photo from a project in the AUS archive"],
+  "aus-event.jpg": ["AUSの会場", "Venue of the Asian Undergraduate Symposium"],
+  "aus-presentation.jpg": ["AUSでのプロジェクト発表", "Project presentation at the Asian Undergraduate Symposium"],
+  "line-yahoo.jpg": ["LINEヤフーのオフィスにて", "At the LY Corporation office"],
+  "expo-volunteer.jpg": ["大阪・関西万博のボランティア活動", "Volunteering at Expo 2025 Osaka, Kansai"],
+};
+
+function ProjectPhotos({ files, lang }: { files: readonly string[]; lang: Lang }) {
+  return (
+    <div className={`mt-5 grid items-start gap-3 ${files.length > 1 ? "grid-cols-2" : ""}`}>
+      {files.map((file) => {
+        const src = `/project-media/${file}`;
+        const alt = photoLabels[file][lang === "ja" ? 0 : 1];
+        return (
+          <a key={file} href={src} target="_blank" rel="noreferrer" className="block border border-black/15 bg-white">
+            <Image src={src} alt={alt} width={1200} height={800}
+              sizes={files.length > 1 ? "(max-width: 767px) 42vw, 280px" : "(max-width: 767px) 90vw, 560px"}
+              className="h-auto w-full" />
+          </a>
+        );
+      })}
+    </div>
+  );
+}
+
 function ExperienceCard({
   item,
   lang,
@@ -431,7 +485,8 @@ function ExperienceCard({
     tags: string[];
     repoUrl?: string;
     siteUrl?: string;
-    slideDeck?: "hayo" | "attendance";
+    slideDeck?: Deck;
+    photo?: string;
   };
   lang: Lang;
 }) {
@@ -469,6 +524,7 @@ function ExperienceCard({
       {item.slideDeck && (
         <SlideViewer deck={item.slideDeck} title={item.role} lang={lang} />
       )}
+      {item.photo && <ProjectPhotos files={[item.photo]} lang={lang} />}
     </article>
   );
 }
