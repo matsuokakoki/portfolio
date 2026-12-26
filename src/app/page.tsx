@@ -204,6 +204,18 @@ export default function Home() {
                   {project.publicLabel[lang]} ↗
                 </a>
               )}
+              {"relatedLinks" in project && (
+                <ul className="mt-3 flex flex-wrap gap-x-4 gap-y-2">
+                  {project.relatedLinks.map(({ url, label }) => (
+                    <li key={url}>
+                      <a href={url} target="_blank" rel="noopener noreferrer"
+                        className="text-sm font-bold text-blue-950 underline underline-offset-4">
+                        {label[lang]} ↗
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              )}
               {"url" in project && (
                 <a
                   href={project.url}
