@@ -1,3 +1,5 @@
+const nigeyoInnovatorUrl = "https://jphacks.com/2026/result/innovator/#:~:text=nigeyo%20(ng_2610%3AWoS)";
+
 export const profile = {
   name: "松岡功樹(Koki Matsuoka)",
   university: "Nagoya University",
@@ -71,11 +73,9 @@ education: {
         points: [
           "約8名のサーバーサイド班で継続運用中のOpenCourseWareのバックエンド・インフラを保守・改善し、コードレビューやチーム全体のタスク管理を担当",
           "後輩の進捗支援や新人向け技術研修を実施し、既存システムの技術的負債の整理・改善にも取り組む",
-          "SSL証明書関連の運用自動化とサーバー移行を支援し、講義Markdownの変更を検知してデータベースへ同期する仕組みを開発",
-          "Embeddingを用いた講義推薦システムに参加し、APIの運用・改善に必要な記録項目を設計",
           "Go・Gin・Dockerを活用したアップロードシステムの開発や、開発環境へのAIコーディングツールの導入など、開発・運用環境の継続的な改善にも取り組んでいます。",
         ],
-        tags: ["Backend", "Infrastructure", "Embeddings", "API", "Automation"],
+        tags: ["Backend", "Infrastructure", "Go", "Gin", "Docker"],
       },
       {
     role: "出席管理システム開発",
@@ -126,6 +126,7 @@ education: {
           "課題の発見から、ユーザー視点での解決策の立案、開発、発表まで一貫して取り組みました。",
           "全国決勝進出および株式会社TKC賞受賞を経て、2026年12月にTKCシステム開発研究所を訪問し、副賞インターンシップでプロダクトの発表や技術交流を行いました。",
         ],
+        links: [{ url: nigeyoInnovatorUrl, label: "JPHACKS公式のInnovator認定結果" }],
         achievements: ["JPHACKS 2026 Innovator認定", "名古屋会場26チーム中、オーディエンス投票2位", "株式会社TKC企業賞受賞", "全国決勝進出（全国17作品の一つ）", "TKCシステム開発研究所での技術交流・副賞インターンシップ参加"],
         photos: ["nigeyo-award.jpg", "nigeyo-stage.jpg"],
         tags: ["Swift", "SwiftUI", "Live Activities", "Hackathon"],
@@ -256,7 +257,7 @@ skillGroups: [
     awards: [
       { title: "Loop2Life — プロジェクト助成金", period: "2026年", body: "助成金採択10チームの一つに選出され、SGD 7,500の活動資金を獲得。" },
       { title: "Asian Undergraduate Symposium — 最終発表選出", period: "2026年", body: "最終発表に進んだ3プロジェクトの一つに選出。" },
-      { title: "JPHACKS 2026 — nigeyo（Team WoS）", period: "2026年", body: "全国決勝進出、Innovator認定、株式会社TKC賞。名古屋会場26チーム中、オーディエンス投票2位。" },
+      { title: "JPHACKS 2026 — nigeyo（Team WoS）", period: "2026年", body: "全国決勝進出、Innovator認定、株式会社TKC賞。名古屋会場26チーム中、オーディエンス投票2位。", url: nigeyoInnovatorUrl },
       { title: "THE HACK 2026 — Hayo", period: "2026年", body: "東海ブロック予選4位。全国15チームの一つとして本選に進出し、開発・発表。" },
       { title: "第4回IIBC大学生英語スピーチコンテスト", period: "2026年1月", body: "予選で119作品中、上位30作品に選出。" },
       { title: "大学生 空き家活用アイデアコンテスト", period: "2024年11月", body: "閉店予定のコンビニを宿泊施設として活用する地域活性化案で上位5作品に入賞。賞金1万円。" },
@@ -340,11 +341,9 @@ skillGroups: [
         points: [
           "Maintain the OpenCourseWare backend and infrastructure in an approximately eight-member server-side team, contributing to code reviews and team-wide task management",
           "Mentor junior members, track their progress, conduct technical onboarding sessions, and address technical debt in existing systems",
-          "Support SSL certificate operations automation and server migration; built a workflow to detect lecture Markdown changes and synchronize them to a database",
-          "Contributed to an embedding-based course recommendation system by designing data fields for API operations and improvement",
           "I also develop an upload system using Go, Gin, and Docker and introduce AI coding tools to improve our development and operations workflows.",
         ],
-        tags: ["Backend", "Infrastructure", "Embeddings", "API", "Automation"],
+        tags: ["Backend", "Infrastructure", "Go", "Gin", "Docker"],
       },
       {
         role: "Student Attendance Management System Development",
@@ -395,6 +394,7 @@ skillGroups: [
           "I contributed throughout the project, from identifying the problem and designing around users’ needs to development and presentation.",
           "After reaching the national finals and receiving the TKC Corporation Award, I visited the TKC Systems Development Research Institute in December 2026 to present nigeyo and exchange technical ideas as part of the prize internship.",
         ],
+        links: [{ url: nigeyoInnovatorUrl, label: "Official JPHACKS Innovator results" }],
         achievements: ["JPHACKS 2026 Innovator recognition", "Second in the audience vote among 26 teams at the Nagoya venue", "TKC Corporation Sponsor Award", "National finalist (one of 17 projects)", "Technical exchange and prize internship at the TKC Systems Development Research Institute"],
         photos: ["nigeyo-award.jpg", "nigeyo-stage.jpg"],
         tags: ["Swift", "SwiftUI", "Live Activities", "Hackathon"],
@@ -525,7 +525,7 @@ skillGroups: [
     awards: [
       { title: "Loop2Life — Project Grant", period: "2026", body: "One of ten funded teams. Awarded SGD 7,500." },
       { title: "Asian Undergraduate Symposium — Final Presentation", period: "2026", body: "One of three projects selected for the final presentation." },
-      { title: "JPHACKS 2026 — nigeyo (Team WoS)", period: "2026", body: "National finalist, Innovator recognition, and TKC Corporation Award. Second in the audience vote among 26 teams at the Nagoya venue." },
+      { title: "JPHACKS 2026 — nigeyo (Team WoS)", period: "2026", body: "National finalist, Innovator recognition, and TKC Corporation Award. Second in the audience vote among 26 teams at the Nagoya venue.", url: nigeyoInnovatorUrl },
       { title: "THE HACK 2026 — Hayo", period: "2026", body: "Fourth in the Tokai qualifier. One of 15 teams at the national round, where we developed and presented." },
       { title: "4th IIBC English Speech Contest for University Students", period: "Jan 2026", body: "Selected among the top 30 of 119 preliminary entries." },
       { title: "University Student Vacant Property Reuse Idea Contest", period: "Nov 2024", body: "Named one of the top five entries for proposing to turn a closing convenience store into lodging to support the local community. Awarded JPY 10,000." },

@@ -347,6 +347,12 @@ export default function Home() {
                 {award.title}
               </h3>
               <p className="mt-4 leading-8 text-black">{award.body}</p>
+              {"url" in award && award.url && (
+                <a href={award.url} target="_blank" rel="noreferrer"
+                  className="mt-3 inline-block font-bold text-blue-950 underline underline-offset-4">
+                  {lang === "ja" ? "JPHACKS公式のInnovator認定結果 ↗" : "Official JPHACKS Innovator results ↗"}
+                </a>
+              )}
             </LargeCard>
           ))}
         </div>
@@ -551,6 +557,14 @@ function ExperienceCard({
         ))}
       </ul>
 
+      {item.achievements && (
+        <div className="mt-5">
+          <h4 className="font-bold">{lang === "ja" ? "主な実績" : "Achievements"}</h4>
+          <ul className="mt-2 list-disc space-y-1 pl-5">
+            {item.achievements.map((result) => <li key={result}>{result}</li>)}
+          </ul>
+        </div>
+      )}
       {item.links && (
         <ul className="mt-5 flex flex-wrap gap-3">
           {item.links.map(({ url, label }) => (
@@ -562,14 +576,6 @@ function ExperienceCard({
             </li>
           ))}
         </ul>
-      )}
-      {item.achievements && (
-        <div className="mt-5">
-          <h4 className="font-bold">{lang === "ja" ? "主な実績" : "Achievements"}</h4>
-          <ul className="mt-2 list-disc space-y-1 pl-5">
-            {item.achievements.map((result) => <li key={result}>{result}</li>)}
-          </ul>
-        </div>
       )}
       <div className="mt-5 flex flex-wrap gap-2">
         {item.tags.map((tag) => (
