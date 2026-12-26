@@ -257,6 +257,19 @@ export default function Home() {
               </h3>
               <p className="mt-1 font-medium text-black">{item.org}</p>
 
+              {"role" in item && item.role && (
+                <p className="mt-2 text-sm font-bold text-blue-950">{item.role}</p>
+              )}
+              {"metrics" in item && item.metrics && (
+                <dl className="mt-5 grid grid-cols-2 gap-3 md:grid-cols-4">
+                  {item.metrics.map(([value, label]) => (
+                    <div key={label} className="flex flex-col-reverse gap-1 border border-black/20 bg-gray-100 p-3 sm:p-4">
+                      <dt className="text-sm text-black">{label}</dt>
+                      <dd className="text-xl font-black text-blue-950 sm:text-2xl">{value}</dd>
+                    </div>
+                  ))}
+                </dl>
+              )}
               <ul className="mt-5 space-y-3 text-black">
                 {item.points.map((point) => (
                   <li key={point} className="flex gap-3 leading-7 text-black">
@@ -270,6 +283,12 @@ export default function Home() {
                 <a href={item.siteUrl} target="_blank" rel="noreferrer"
                   className="mt-5 mr-4 inline-block text-sm font-bold text-blue-950 underline underline-offset-4">
                   {lang === "ja" ? "Loop2Lifeのサイトを見る ↗" : "Visit the Loop2Life website ↗"}
+                </a>
+              )}
+              {"learningUrl" in item && item.learningUrl && (
+                <a href={item.learningUrl} target="_blank" rel="noreferrer"
+                  className="mt-5 mr-4 inline-block text-sm font-bold text-blue-950 underline underline-offset-4">
+                  {lang === "ja" ? "Eco Activity Boxの教材を見る ↗" : "Explore Eco Activity Box materials ↗"}
                 </a>
               )}
               {"repoUrl" in item && item.repoUrl && (
@@ -323,7 +342,7 @@ export default function Home() {
         <div className="grid gap-5 lg:grid-cols-3">
           {t.awards.map((award) => (
             <LargeCard key={award.title}>
-              <p className="text-sm font-black text-black">{award.period}</p>
+              {award.period && <p className="text-sm font-black text-black">{award.period}</p>}
               <h3 className="mt-3 text-2xl font-black text-black">
                 {award.title}
               </h3>
@@ -499,6 +518,7 @@ function ExperienceCard({
     photo?: string;
     photos?: string[];
     achievements?: string[];
+    links?: { url: string; label: string }[];
   };
   lang: Lang;
 }) {
@@ -523,6 +543,18 @@ function ExperienceCard({
         ))}
       </ul>
 
+      {item.links && (
+        <ul className="mt-5 flex flex-wrap gap-3">
+          {item.links.map(({ url, label }) => (
+            <li key={url}>
+              <a href={url} target="_blank" rel="noreferrer"
+                className="font-bold text-blue-950 underline underline-offset-4">
+                {label} ↗
+              </a>
+            </li>
+          ))}
+        </ul>
+      )}
       {item.achievements && (
         <div className="mt-5">
           <h4 className="font-bold">{lang === "ja" ? "主な実績" : "Achievements"}</h4>
