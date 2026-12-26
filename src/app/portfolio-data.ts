@@ -206,7 +206,7 @@ education: {
         role: "イベント企画・運営リーダー",
         metrics: [["約30人", "改善前"], ["100人超", "改善後"]],
         points: [
-          "1年間、4名のイベント企画・運営チームの一員として、国際交流イベントの企画、交流設計、司会進行、運営改善を主導しました。",
+          "1年間、4名の毎週のミーティング運営・イベント企画チームの一員として、国際交流イベントの企画、交流設計、司会進行、運営改善を主導しました。",
           "初参加者や留学生が交流しやすい環境を作るため、日英両言語での進行、英語スライドの作成、グループ編成や交流企画の改善を行いました。",
           "イベント参加者数を約30名から100名以上へ拡大し、留学生の割合も約半数まで増加。その規模を約半年間維持しました。",
           "参加者の増加に伴う2教室での同時運営や、大規模交流イベントの企画・運営にも取り組みました。",
@@ -474,7 +474,7 @@ skillGroups: [
         role: "Event Planning and Operations Lead",
         metrics: [["About 30", "Attendees before changes"], ["Over 100", "Attendees after changes"]],
         points: [
-          "For a year, I led event planning, facilitation, and operations improvements as part of a four-person team organizing international exchange events.",
+          "For a year, I served on a four-person team that ran weekly meetings and planned events. I led the planning of international exchange events, designed activities to help participants connect, hosted events, and improved how we ran them.",
           "To help first-time attendees and international students take part, I hosted events in Japanese and English, prepared English slides, and improved how we formed groups and designed activities.",
           "Attendance grew from about 30 to over 100, with international students making up about half of attendees. We sustained that scale for about six months.",
           "As attendance grew, I helped run sessions in two classrooms at once and organize larger exchange events.",
