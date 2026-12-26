@@ -145,7 +145,7 @@ education: {
         title: "Loop2Life",
         org: "ラオスにおける国際社会課題解決プロジェクト",
         period: "2026年7月〜12月｜シンガポール・ラオス",
-        metrics: [["SGD 7,500", "チーム活動資金"], ["約60名", "環境教育活動の対象生徒"], ["Top 3", "AUS最終発表選出"], ["TV放映", "ラオス現地メディア"]],
+        metrics: [["SGD 7,500", "チーム活動資金"], ["約60名", "環境教育活動の対象生徒"], ["コカ・コーラ", "プロジェクト協賛"], ["TV放映", "ラオス現地メディア"]],
         learningUrl: "https://matsuokakoki.github.io/looptolife/eco-activities/",
         points: [
           "シンガポール国立大学（NUS）が主催するAsian Undergraduate Symposium 2026をきっかけに、多国籍チームでラオスの廃棄物問題に取り組む環境教育プロジェクトを立ち上げました。",
@@ -214,7 +214,6 @@ education: {
 activities: [
   {
     title: "大阪・関西万博 ボランティア",
-    photo: "expo-volunteer.jpg",
     period: "2025年9月",
     body: "大規模な国際イベントの運営を通して、多様な来場者とのコミュニケーションを経験しました。",
   },
@@ -407,7 +406,7 @@ skillGroups: [
         title: "Loop2Life",
         org: "A cross-cultural project addressing waste in Laos",
         period: "Jul–Dec 2026 | Singapore and Laos",
-        metrics: [["SGD 7,500", "Team grant funding"], ["About 60", "Students reached"], ["Top 3", "AUS final presentation"], ["TV coverage", "Local media in Laos"]],
+        metrics: [["SGD 7,500", "Team grant funding"], ["About 60", "Students reached"], ["Coca-Cola", "Project sponsor"], ["TV coverage", "Local media in Laos"]],
         learningUrl: "https://matsuokakoki.github.io/looptolife/eco-activities/",
         points: [
           "Our multinational team launched an environmental education project on waste in Laos through the Asian Undergraduate Symposium 2026, hosted by the National University of Singapore.",
@@ -476,7 +475,6 @@ skillGroups: [
     activities: [
       {
         title: "Expo 2025 Osaka Volunteer",
-    photo: "expo-volunteer.jpg",
         period: "sep 2025",
         body: "Experienced communication with diverse people through supporting a large international event.",
       },

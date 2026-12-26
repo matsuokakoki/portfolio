@@ -288,7 +288,6 @@ export default function Home() {
                 {activity.title}
               </h3>
               <p className="mt-4 leading-8 text-black">{activity.body}</p>
-              {activity.photo && <ProjectPhotos files={[activity.photo]} lang={lang} />}
             </LargeCard>
           ))}
         </div>
@@ -462,7 +461,6 @@ const photoLabels: Record<string, [string, string]> = {
   "aus-event.jpg": ["AUSの会場", "Venue of the Asian Undergraduate Symposium"],
   "aus-presentation.jpg": ["AUSでのプロジェクト発表", "Project presentation at the Asian Undergraduate Symposium"],
   "line-yahoo.jpg": ["LINEヤフーのオフィスにて", "At the LY Corporation office"],
-  "expo-volunteer.jpg": ["大阪・関西万博のボランティア活動", "Volunteering at Expo 2025 Osaka, Kansai"],
 };
 
 const photoCaptions: Partial<Record<string, string>> = {
