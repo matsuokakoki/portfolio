@@ -4,7 +4,7 @@ import { useState } from "react";
 import type { ReactNode } from "react";
 import Image from "next/image";
 import { content, profile, projects } from "./portfolio-data";
-import { HeroMotion } from "./hero-motion";
+import { HeroLetters, HeroMotion } from "./hero-motion";
 import { SlideViewer, type Deck } from "./slide-viewer";
 
 type Lang = "ja" | "en";
@@ -81,11 +81,11 @@ export default function Home() {
 
             <div className="hero-identity order-1 min-w-0 text-blue-950 lg:order-2">
               <h1 className="font-black tracking-tight">
-                <span className="hero-reveal block text-[clamp(3rem,7vw,6.5rem)] leading-none">{profile.nameJapanese}</span>
-                <span className="hero-reveal mt-3 block text-[clamp(1.85rem,4vw,3.5rem)] leading-tight">{profile.nameRomanized}</span>
+                <span className="hero-reveal block text-[clamp(3rem,7vw,6.5rem)] leading-none"><HeroLetters text={profile.nameJapanese} /></span>
+                <span className="hero-reveal mt-3 block text-[clamp(1.85rem,4vw,3.5rem)] leading-tight"><HeroLetters text={profile.nameRomanized} /></span>
               </h1>
-              <p className="hero-reveal mt-7 text-lg font-semibold sm:text-xl">{profile.university}, Japan</p>
-              <p className="hero-reveal mt-2 text-sm font-medium tracking-[0.12em]">{t.location}</p>
+              <p className="hero-reveal mt-7 text-lg font-semibold sm:text-xl"><HeroLetters text={`${profile.university}, Japan`} /></p>
+              <p className="hero-reveal mt-2 text-sm font-medium tracking-[0.12em]"><HeroLetters text={t.location} /></p>
             </div>
           </div>
         </HeroMotion>

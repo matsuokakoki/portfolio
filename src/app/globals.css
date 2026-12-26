@@ -30,12 +30,17 @@ a {
 
 .hero-motion {
   background:
-    radial-gradient(ellipse at 80% 66%, rgb(219 234 254 / 70%), transparent 66%),
-    linear-gradient(to bottom, #fff 12%, #f3f6fa 100%);
+    radial-gradient(ellipse at 76% 85%, #dfeaff, transparent 67%),
+    radial-gradient(ellipse at 98% 65%, #def8fa, transparent 48%),
+    linear-gradient(to bottom, #fff 10%, #f7f8fe 100%);
 }
 
 .hero-identity {
   text-shadow: 0 0 24px #fff, 0 0 10px #fff;
+}
+
+.hero-letter {
+  display: inline-block;
 }
 
 .hero-reveal {
@@ -55,7 +60,7 @@ a {
   to {
     opacity: 1;
     transform: translateY(0);
-    clip-path: inset(0);
+    clip-path: none;
   }
 }
 
