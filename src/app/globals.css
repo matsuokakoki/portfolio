@@ -27,3 +27,12 @@ a {
   background: #d1d5db;
   color: #000000;
 }
+
+.hero-motion {
+  background-image:
+    radial-gradient(ellipse at 50% 52%, rgb(219 234 254 / 72%), transparent 76%),
+    linear-gradient(rgb(23 37 84 / 7%) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(23 37 84 / 7%) 1px, transparent 1px);
+  background-size: 100% 100%, 28px 28px, 28px 28px;
+  background-position: center;
+}

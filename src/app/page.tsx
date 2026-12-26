@@ -4,6 +4,7 @@ import { useState } from "react";
 import type { ReactNode } from "react";
 import Image from "next/image";
 import { content, profile, projects } from "./portfolio-data";
+import { HeroMotion } from "./hero-motion";
 import { SlideViewer, type Deck } from "./slide-viewer";
 
 type Lang = "ja" | "en";
@@ -68,21 +69,21 @@ export default function Home() {
         id="top"
         className="border-b border-black/10 bg-[radial-gradient(circle_at_top_right,rgba(23,37,84,0.18),transparent_34%),linear-gradient(to_bottom,#ffffff,#f3f4f6)]"
       >
-        <div className="mx-auto grid max-w-7xl gap-10 px-5 py-16 md:py-24 lg:grid-cols-[360px_1fr] lg:items-center">
-          <aside className="border-2 border-blue-950 bg-gray-100 p-3">
+        <div className="mx-auto grid max-w-7xl gap-6 px-5 py-10 md:py-16 lg:grid-cols-[320px_1fr] lg:gap-8">
+          <aside className="order-2 mx-auto w-full max-w-80 self-start border-2 border-blue-950 bg-gray-100 p-3 lg:order-1">
             <div className="relative aspect-[4/5] w-full overflow-hidden border border-blue-950 bg-gray-200">
               <Image
                 src="/profile.jpg"
                 alt={profile.name}
                 fill
-                sizes="(max-width: 1023px) calc(100vw - 3.5rem), 332px"
+                sizes="(max-width: 360px) calc(100vw - 4rem), 292px"
                 priority
                 className="object-cover"
               />
             </div>
 
             <div className="border-x border-b border-black bg-white p-4">
-              <p className="text-xl font-black text-black">{profile.name}</p>
+              <h1 className="text-xl font-black text-black">{profile.name}</h1>
               <p className="mt-1 text-sm font-medium text-black">
                 {profile.university}, Japan
               </p>
@@ -90,38 +91,8 @@ export default function Home() {
             </div>
           </aside>
 
-          <div>
-            <div className="mb-6 inline-block border border-blue-950 bg-blue-950/10 px-4 py-2 text-sm font-bold text-black">
-              {t.badge}
-            </div>
-
-            <h1 className="max-w-5xl text-5xl font-black leading-tight tracking-tight text-black md:text-7xl">
-              {t.heroTitle}
-            </h1>
-
-            <p className="mt-6 max-w-3xl text-base leading-8 text-black md:text-lg">
-              {t.heroLead}
-            </p>
-
-            {/* <div className="mt-9 flex flex-col gap-3 sm:flex-row">
-              <a
-                href="#experience"
-                className="border border-blue-950 bg-blue-950/10 px-6 py-3 text-center text-sm font-black text-black transition hover:bg-blue-950/20"
-              >
-                {t.primaryCta}
-              </a>
-              <a
-                href="#contact"
-                className="border border-black bg-white px-6 py-3 text-center text-sm font-black text-black transition hover:bg-gray-100"
-              >
-                {t.secondaryCta}
-              </a>
-            </div> */}
-
-            <div className="mt-9 grid gap-3 text-sm sm:grid-cols-2">
-              <InfoCard label="English" value="TOEFL iBT 93 / TOEIC L&R 935" />
-              <InfoCard label="Status" value={t.status} />
-            </div>
+          <div className="order-1 min-w-0 lg:order-2">
+            <HeroMotion lang={lang} />
           </div>
         </div>
       </section>
@@ -437,15 +408,6 @@ function Section({
         {children}
       </div>
     </section>
-  );
-}
-
-function InfoCard({ label, value }: { label: string; value: string }) {
-  return (
-    <div className="border border-black bg-gray-100 p-4">
-      <p className="text-sm font-black text-black">{label}</p>
-      <p className="mt-1 font-bold text-black">{value}</p>
-    </div>
   );
 }
 

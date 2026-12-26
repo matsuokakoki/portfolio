@@ -20,14 +20,7 @@ export const content = {
       "Awards",
       "Contact",
     ],
-    badge: "Computer Science Student / Software Developer",
-    heroTitle: "幅広い好奇心、学習意欲、国際性",
-    heroLead:
-      "名古屋大学で情報学を学びながら、Web開発、インフラ、AI、国際交流など幅広い分野に取り組んでいます。新しいことを学び、実用性のあるシステムを作り、改善し続けることを大切にしています。",
-    primaryCta: "Experienceを見る",
-    secondaryCta: "Contact",
     location: "Japan / Aichi",
-    status: "Open to internships and global opportunities",
 
     aboutTitle: "About",
     aboutText:
@@ -288,14 +281,7 @@ skillGroups: [
       "Awards",
       "Contact",
     ],
-    badge: "Computer Science Student / Software Developer",
-    heroTitle: "Broad Curiosity, Eagerness to Learn, Global Mindset",
-    heroLead:
-      "I study informatics at Nagoya University and explore a wide range of fields, including web development, infrastructure, AI, and international exchange. I value learning new things, building useful systems, and improving them continuously.",
-    primaryCta: "View Experience",
-    secondaryCta: "Contact",
     location: "Japan / Aichi",
-    status: "Open to internships and global opportunities",
 
     aboutTitle: "About",
     aboutText:
