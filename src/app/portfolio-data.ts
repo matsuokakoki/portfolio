@@ -634,15 +634,18 @@ export const projects = [
   },
   {
     name: "Construction AI Leaderboard",
+    photos: ["construction-ai-leaderboard.png"],
     publicUrl: "https://ai.onestruction.com/leaderboard/ja/",
     publicLabel: { ja: "リーダーボードを見る", en: "Open the leaderboard" },
     ja: [
       "5つのベンチマークを用いたLLM評価基盤を設計し、GPUクラスタでオープンウェイトモデルを評価",
       "APIモデルとオープンモデルの評価フローや結果管理を設計。1,000件超のタスクについてトークン使用量と評価コストを試算",
+      "建築・建設分野の実務者を対象に公開記念ウェビナーを開催し、リーダーボードを開発した経緯やモデルの評価方法を説明しました。",
     ],
     en: [
       "Designed an LLM evaluation framework using five benchmarks and evaluated open-weight models on a GPU cluster",
       "Designed evaluation and result-management workflows for API and open models, and estimated token usage and cost across more than 1,000 tasks",
+      "Hosted a launch webinar for architecture and construction professionals, explaining why we developed the leaderboard and how we evaluated the models.",
     ],
     tags: ["Python", "vLLM", "Hugging Face", "LLM Evaluation"],
   },

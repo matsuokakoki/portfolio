@@ -476,6 +476,7 @@ function LargeCard({ children }: { children: ReactNode }) {
 }
 
 const photoLabels: Record<string, [string, string]> = {
+  "construction-ai-leaderboard.png": ["Construction AI Leaderboardのトップページ", "Construction AI Leaderboard homepage"],
   "mpc-results.png": ["制御方式ごとのp95待ち時間の比較図", "Comparison of p95 waiting times by controller"],
   "nigeyo-stage.jpg": ["JPHACKSでのnigeyoの発表", "nigeyo presentation at JPHACKS"],
   "nigeyo-award.jpg": ["JPHACKSのTKC賞授賞式", "TKC award ceremony at JPHACKS"],
