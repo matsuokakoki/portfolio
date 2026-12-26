@@ -279,6 +279,26 @@ export default function Home() {
         </Timeline>
       </Section>
 
+      <Section id="awards" title={t.awardsTitle} tone="gray">
+        <div className="grid gap-5 lg:grid-cols-3">
+          {t.awards.map((award) => (
+            <LargeCard key={award.title}>
+              {award.period && <p className="text-sm font-black text-black">{award.period}</p>}
+              <h3 className="mt-3 text-2xl font-black text-black">
+                {award.title}
+              </h3>
+              <p className="mt-4 leading-8 text-black">{award.body}</p>
+              {"url" in award && award.url && (
+                <a href={award.url} target="_blank" rel="noreferrer"
+                  className="mt-3 inline-block font-bold text-blue-950 underline underline-offset-4">
+                  {lang === "ja" ? "JPHACKS公式のInnovator認定結果 ↗" : "Official JPHACKS Innovator results ↗"}
+                </a>
+              )}
+            </LargeCard>
+          ))}
+        </div>
+      </Section>
+
       <Section id="activities" title={t.activitiesTitle} tone="gray">
         <div className="grid gap-5 md:grid-cols-2">
           {t.activities.map((activity) => (
@@ -309,26 +329,6 @@ export default function Home() {
                   </span>
                 ))}
               </div>
-            </LargeCard>
-          ))}
-        </div>
-      </Section>
-
-      <Section id="awards" title={t.awardsTitle} tone="gray">
-        <div className="grid gap-5 lg:grid-cols-3">
-          {t.awards.map((award) => (
-            <LargeCard key={award.title}>
-              {award.period && <p className="text-sm font-black text-black">{award.period}</p>}
-              <h3 className="mt-3 text-2xl font-black text-black">
-                {award.title}
-              </h3>
-              <p className="mt-4 leading-8 text-black">{award.body}</p>
-              {"url" in award && award.url && (
-                <a href={award.url} target="_blank" rel="noreferrer"
-                  className="mt-3 inline-block font-bold text-blue-950 underline underline-offset-4">
-                  {lang === "ja" ? "JPHACKS公式のInnovator認定結果 ↗" : "Official JPHACKS Innovator results ↗"}
-                </a>
-              )}
             </LargeCard>
           ))}
         </div>
