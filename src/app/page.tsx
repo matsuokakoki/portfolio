@@ -486,12 +486,18 @@ const photoLabels: Record<string, [string, string]> = {
   "loop2life-waste-sorting-talk.jpg": ["ごみの分別と減量についての発表", "Presentation on waste sorting and reduction"],
   "loop2life-audience.jpg": ["環境教育の発表を聞く生徒たち", "Students listening to the environmental education presentation"],
   "loop2life-ecobrick-guide.jpg": ["エコブリックの作り方を説明した教材", "Learning material showing how to make an ecobrick"],
+  "nus-welcome-2026.jpg": ["2026年のNUS学生受け入れ時の集合写真", "Group photo from the 2026 NUS student visit"],
   "nus-welcome-2025.jpg": ["2025年に名古屋大学でNUSの学生を迎えた際の集合写真", "Group photo welcoming NUS students to Nagoya University in 2025"],
   "loop2life-kit.jpg": ["ワークショップの教材キット", "Workshop materials kit"],
   "aus-event.jpg": ["AUSの会場", "Venue of the Asian Undergraduate Symposium"],
   "aus-presentation.jpg": ["AUSでのプロジェクト発表", "Project presentation at the Asian Undergraduate Symposium"],
   "line-yahoo.jpg": ["LINEヤフーのオフィスにて", "At the LY Corporation office"],
   "expo-volunteer.jpg": ["大阪・関西万博のボランティア活動", "Volunteering at Expo 2025 Osaka, Kansai"],
+};
+
+const photoCaptions: Partial<Record<string, string>> = {
+  "nus-welcome-2025.jpg": "2025",
+  "nus-welcome-2026.jpg": "2026",
 };
 
 function ProjectPhotos({ files, lang }: { files: readonly string[]; lang: Lang }) {
@@ -509,6 +515,11 @@ function ProjectPhotos({ files, lang }: { files: readonly string[]; lang: Lang }
                 ? "(max-width: 767px) 42vw, (max-width: 1280px) 30vw, 380px"
                 : files.length > 1 ? "(max-width: 767px) 42vw, 560px" : "(max-width: 767px) 90vw, 1100px"}
               className={largeGallery ? "aspect-[4/3] w-full bg-gray-100 object-contain" : "h-auto w-full"} />
+            {photoCaptions[file] && (
+              <span className="block border-t border-black/15 px-3 py-2 text-sm font-bold">
+                {photoCaptions[file]}
+              </span>
+            )}
           </a>
         );
       })}

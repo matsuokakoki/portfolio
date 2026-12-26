@@ -191,12 +191,12 @@ education: {
       },
       {
         title: "NUS Student Support Staff",
-        photos: ["nus-welcome-2025.jpg"],
+        photos: ["nus-welcome-2025.jpg", "nus-welcome-2026.jpg"],
         org: "Nagoya University",
-        period: "Dec 2025",
+        period: "2025, 2026",
         points: [
-          "National University of Singaporeの学生の名古屋滞在を2週間サポート",
-          "終日のワークショップにも参加",
+          "2025年と2026年に、名古屋大学でシンガポール国立大学（NUS）の学生の受け入れをサポート",
+          "2025年は2週間の名古屋滞在をサポートし、終日のワークショップにも参加",
         ],
       },
       {
@@ -459,12 +459,12 @@ skillGroups: [
       },
       {
         title: "NUS Student Support Staff",
-        photos: ["nus-welcome-2025.jpg"],
+        photos: ["nus-welcome-2025.jpg", "nus-welcome-2026.jpg"],
         org: "Nagoya University",
-        period: "Dec 2025",
+        period: "2025, 2026",
         points: [
-          "Supported visiting students from the National University of Singapore during their two-week stay in Nagoya",
-          "Joined a full-day workshop",
+          "Supported visiting students from the National University of Singapore at Nagoya University in 2025 and 2026",
+          "In 2025, supported their two-week stay in Nagoya and joined a full-day workshop",
         ],
       },
       {
