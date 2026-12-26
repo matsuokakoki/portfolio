@@ -477,6 +477,10 @@ const photoLabels: Record<string, [string, string]> = {
   "hayo-award.jpg": ["THE HACK東海ブロック第4位の賞状", "Fourth-place certificate from THE HACK Tokai"],
   "loop2life-workshop.jpg": ["プラスチックを使った体験活動", "Hands-on activity with reused plastic"],
   "loop2life-classroom.jpg": ["ラオスの学校でのLoop2Life授業", "Loop2Life session at a school in Laos"],
+  "loop2life-waste-sorting-talk.jpg": ["ごみの分別と減量についての発表", "Presentation on waste sorting and reduction"],
+  "loop2life-audience.jpg": ["環境教育の発表を聞く生徒たち", "Students listening to the environmental education presentation"],
+  "loop2life-ecobrick-guide.jpg": ["エコブリックの作り方を説明した教材", "Learning material showing how to make an ecobrick"],
+  "nus-welcome-2025.jpg": ["2025年に名古屋大学でNUSの学生を迎えた際の集合写真", "Group photo welcoming NUS students to Nagoya University in 2025"],
   "loop2life-kit.jpg": ["ワークショップの教材キット", "Workshop materials kit"],
   "aus-event.jpg": ["AUSの会場", "Venue of the Asian Undergraduate Symposium"],
   "aus-presentation.jpg": ["AUSでのプロジェクト発表", "Project presentation at the Asian Undergraduate Symposium"],
@@ -485,16 +489,20 @@ const photoLabels: Record<string, [string, string]> = {
 };
 
 function ProjectPhotos({ files, lang }: { files: readonly string[]; lang: Lang }) {
+  const largeGallery = files.length > 3;
+
   return (
-    <div className={`mt-5 grid items-start gap-3 ${files.length > 1 ? "grid-cols-2" : ""}`}>
+    <div className={`mt-5 grid items-start gap-3 ${files.length > 1 ? "grid-cols-2" : ""} ${largeGallery ? "md:grid-cols-3" : ""}`}>
       {files.map((file) => {
         const src = `/project-media/${file}`;
         const alt = photoLabels[file][lang === "ja" ? 0 : 1];
         return (
           <a key={file} href={src} target="_blank" rel="noreferrer" className="block border border-black/15 bg-white">
             <Image src={src} alt={alt} width={1200} height={800}
-              sizes={files.length > 1 ? "(max-width: 767px) 42vw, 280px" : "(max-width: 767px) 90vw, 560px"}
-              className="h-auto w-full" />
+              sizes={largeGallery
+                ? "(max-width: 767px) 42vw, (max-width: 1280px) 30vw, 380px"
+                : files.length > 1 ? "(max-width: 767px) 42vw, 560px" : "(max-width: 767px) 90vw, 1100px"}
+              className={largeGallery ? "aspect-[4/3] w-full bg-gray-100 object-contain" : "h-auto w-full"} />
           </a>
         );
       })}

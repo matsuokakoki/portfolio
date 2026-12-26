@@ -158,7 +158,14 @@ education: {
           "2026年12月15日〜19日にラオスのビエンチャンを訪問し、Neerada Secondary School Sibounhueang Campusで約60名の生徒を対象に、廃棄物分別クイズ、グループディスカッション、環境教育の体験活動を実施しました。活動は現地のテレビでも紹介されました。",
           "企画・準備・現地活動に加え、公式Webサイトとラオス語・英語のオンライン教材サイトの開発・運用を担当しました。教材サイトでは、8種類の活動、動画教材、制作チェックリスト、QRコード、印刷用教材を提供しています。",
         ],
-        photos: ["loop2life-workshop.jpg", "loop2life-classroom.jpg", "loop2life-kit.jpg"],
+        photos: [
+          "loop2life-classroom.jpg",
+          "loop2life-waste-sorting-talk.jpg",
+          "loop2life-audience.jpg",
+          "loop2life-workshop.jpg",
+          "loop2life-kit.jpg",
+          "loop2life-ecobrick-guide.jpg",
+        ],
         siteUrl: "https://matsuokakoki.github.io/looptolife/",
         repoUrl: "https://github.com/matsuokakoki/looptolife",
       },
@@ -183,6 +190,7 @@ education: {
       },
       {
         title: "NUS Student Support Staff",
+        photos: ["nus-welcome-2025.jpg"],
         org: "Nagoya University",
         period: "Dec 2025",
         points: [
@@ -419,7 +427,14 @@ skillGroups: [
           "From December 15 to 19, 2026, we visited Vientiane and ran a waste sorting quiz, group discussions, and hands-on environmental activities for about 60 students at Neerada Secondary School Sibounhueang Campus. Local television covered the activities.",
           "Alongside planning, preparation, and fieldwork, I developed and maintained the official website and the Lao and English learning site. It offers eight activities, videos, build checklists, QR codes, and printable materials.",
         ],
-        photos: ["loop2life-workshop.jpg", "loop2life-classroom.jpg", "loop2life-kit.jpg"],
+        photos: [
+          "loop2life-classroom.jpg",
+          "loop2life-waste-sorting-talk.jpg",
+          "loop2life-audience.jpg",
+          "loop2life-workshop.jpg",
+          "loop2life-kit.jpg",
+          "loop2life-ecobrick-guide.jpg",
+        ],
         siteUrl: "https://matsuokakoki.github.io/looptolife/",
         repoUrl: "https://github.com/matsuokakoki/looptolife",
       },
@@ -444,6 +459,7 @@ skillGroups: [
       },
       {
         title: "NUS Student Support Staff",
+        photos: ["nus-welcome-2025.jpg"],
         org: "Nagoya University",
         period: "Dec 2025",
         points: [
