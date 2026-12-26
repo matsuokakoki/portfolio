@@ -65,36 +65,30 @@ export default function Home() {
         </div>
       </header>
 
-      <section
-        id="top"
-        className="border-b border-black/10 bg-[radial-gradient(circle_at_top_right,rgba(23,37,84,0.18),transparent_34%),linear-gradient(to_bottom,#ffffff,#f3f4f6)]"
-      >
-        <div className="mx-auto grid max-w-7xl gap-6 px-5 py-10 md:py-16 lg:grid-cols-[320px_1fr] lg:gap-8">
-          <aside className="order-2 mx-auto w-full max-w-80 self-start border-2 border-blue-950 bg-gray-100 p-3 lg:order-1">
-            <div className="relative aspect-[4/5] w-full overflow-hidden border border-blue-950 bg-gray-200">
+      <section id="top" className="scroll-mt-20 border-b border-black/10">
+        <HeroMotion lang={lang}>
+          <div className="relative mx-auto grid min-h-[min(72svh,680px)] max-w-7xl items-center gap-8 px-6 py-14 sm:px-10 lg:grid-cols-[300px_minmax(0,1fr)] lg:gap-16 lg:py-20">
+            <div className="relative order-2 mx-auto aspect-[4/5] w-full max-w-56 overflow-hidden bg-gray-100 sm:max-w-72 lg:order-1 lg:mx-0 lg:max-w-none">
               <Image
                 src="/profile.jpg"
                 alt={profile.name}
                 fill
-                sizes="(max-width: 360px) calc(100vw - 4rem), 292px"
+                sizes="(max-width: 639px) 224px, (max-width: 1023px) 288px, 300px"
                 priority
                 className="object-cover"
               />
             </div>
 
-            <div className="border-x border-b border-black bg-white p-4">
-              <h1 className="text-xl font-black text-black">{profile.name}</h1>
-              <p className="mt-1 text-sm font-medium text-black">
-                {profile.university}, Japan
-              </p>
-              <p className="mt-4 text-sm font-bold text-black">{t.location}</p>
+            <div className="hero-identity order-1 min-w-0 text-blue-950 lg:order-2">
+              <h1 className="font-black tracking-tight">
+                <span className="hero-reveal block text-[clamp(3rem,7vw,6.5rem)] leading-none">{profile.nameJapanese}</span>
+                <span className="hero-reveal mt-3 block text-[clamp(1.85rem,4vw,3.5rem)] leading-tight">{profile.nameRomanized}</span>
+              </h1>
+              <p className="hero-reveal mt-7 text-lg font-semibold sm:text-xl">{profile.university}, Japan</p>
+              <p className="hero-reveal mt-2 text-sm font-medium tracking-[0.12em]">{t.location}</p>
             </div>
-          </aside>
-
-          <div className="order-1 min-w-0 lg:order-2">
-            <HeroMotion lang={lang} />
           </div>
-        </div>
+        </HeroMotion>
       </section>
 
       <Section id="about" title={t.aboutTitle} tone="gray">

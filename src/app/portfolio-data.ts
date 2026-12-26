@@ -2,6 +2,8 @@ const nigeyoInnovatorUrl = "https://jphacks.com/2026/result/innovator/#:~:text=n
 
 export const profile = {
   name: "松岡功樹(Koki Matsuoka)",
+  nameJapanese: "松岡功樹",
+  nameRomanized: "Koki Matsuoka",
   university: "Nagoya University",
   github: "https://github.com/matsuokakoki",
   linkedin: "https://www.linkedin.com/in/koki-matsuoka-nagoya-japan/",

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 
 const strands = 30;
 const samples = 100;
@@ -30,7 +30,7 @@ function drawRibbon(
     const twist = u * Math.PI * 2 + time * 0.7;
     const x = width * 0.5 + span * (u - 0.5) + v * depth * 0.38 * Math.sin(twist) * taper;
     const y =
-      height * 0.5 +
+      height * 0.61 +
       depth * (0.75 * Math.sin(sweep) + 0.27 * Math.cos(u * 11 - time * 0.44)) +
       v * depth * (0.25 + 0.8 * Math.cos(twist)) * taper +
       pointerY * depth * 0.45 * Math.sin(Math.PI * u);
@@ -62,7 +62,7 @@ function drawRibbon(
   context.globalAlpha = 1;
 }
 
-export function HeroMotion({ lang }: { lang: "ja" | "en" }) {
+export function HeroMotion({ lang, children }: { lang: "ja" | "en"; children: ReactNode }) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const pointer = useRef({ x: 0, y: 0 });
   const elapsed = useRef(0.8);
@@ -140,7 +140,7 @@ export function HeroMotion({ lang }: { lang: "ja" | "en" }) {
 
   return (
     <div
-      className="hero-motion relative h-full min-h-60 overflow-hidden border border-blue-950/45 bg-white sm:min-h-80"
+      className="hero-motion relative isolate overflow-hidden bg-white"
       onPointerMove={(event) => {
         if (event.pointerType !== "mouse") return;
         const rect = event.currentTarget.getBoundingClientRect();
@@ -151,13 +151,14 @@ export function HeroMotion({ lang }: { lang: "ja" | "en" }) {
       }}
       onPointerLeave={() => { pointer.current = { x: 0, y: 0 }; }}
     >
-      <canvas ref={canvasRef} aria-hidden="true" className="absolute inset-0 h-full w-full" />
+      <canvas ref={canvasRef} aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 h-full w-full opacity-45" />
+      {children}
       <button
         type="button"
         aria-label={toggleLabel}
         title={toggleLabel}
         onClick={() => setPlayingOverride(!playing)}
-        className="absolute right-3 bottom-3 grid h-11 w-11 place-items-center border border-blue-950/35 bg-white/90 text-sm text-blue-950 hover:bg-blue-50 focus-visible:outline-2 focus-visible:outline-blue-950"
+        className="absolute right-4 bottom-3 grid h-11 w-11 place-items-center bg-white/80 text-sm text-blue-950 hover:bg-blue-50 focus-visible:outline-2 focus-visible:outline-blue-950"
       >
         <span aria-hidden="true">{playing ? "Ⅱ" : "▶"}</span>
       </button>
