@@ -100,7 +100,13 @@ export default function Home() {
             <h2 className="mt-4 text-3xl font-black text-black">
               {profile.name}
             </h2>
-            <p className="mt-2 text-black">{profile.university}, Japan</p>
+            <div className="mt-4 border-y border-black/15 py-3">
+              <p className="font-bold text-black">{t.education.school}</p>
+              <p className="mt-1 text-sm leading-6 text-black">{t.education.degree}</p>
+              <p className="mt-1 text-sm leading-6 text-black">
+                {t.education.period} <span aria-hidden="true">·</span> {t.education.location}
+              </p>
+            </div>
             <p className="mt-5 leading-8 text-black">{t.aboutText}</p>
           </LargeCard>
 
@@ -112,35 +118,30 @@ export default function Home() {
         </div>
       </Section>
 
-      <Section id="education" title={t.educationTitle} tone="white">
-        <LargeCard>
-          <div className="flex flex-col justify-between gap-6 md:flex-row">
-            <div>
-              <p className="text-sm font-black text-black">{t.education.period}</p>
-              <h3 className="mt-3 text-3xl font-black text-black">
-                {t.education.school}
-              </h3>
-              <p className="mt-3 text-lg font-medium text-black">
-                {t.education.degree}
-              </p>
-            </div>
-
-            <div className="border border-black bg-gray-100 p-5 md:min-w-56">
-              <p className="text-xs font-black uppercase tracking-[0.25em] text-black">
-                Location
-              </p>
-              <p className="mt-2 font-bold text-black">
-                {t.education.location}
-              </p>
-            </div>
-          </div>
-        </LargeCard>
-      </Section>
-
       <Section id="experience" title={t.experienceTitle} tone="gray">
         <div className="grid gap-5 lg:grid-cols-2">
           {t.experiences.map((item) => (
             <ExperienceCard key={item.role} item={item} lang={lang} />
+          ))}
+        </div>
+      </Section>
+
+      <Section id="awards" title={t.awardsTitle} tone="gray">
+        <div className="grid gap-5 lg:grid-cols-3">
+          {t.awards.map((award) => (
+            <LargeCard key={award.title}>
+              {award.period && <p className="text-sm font-black text-black">{award.period}</p>}
+              <h3 className="mt-3 text-2xl font-black text-black">
+                {award.title}
+              </h3>
+              <p className="mt-4 leading-8 text-black">{award.body}</p>
+              {"url" in award && award.url && (
+                <a href={award.url} target="_blank" rel="noreferrer"
+                  className="mt-3 inline-block font-bold text-blue-950 underline underline-offset-4">
+                  {lang === "ja" ? "JPHACKS公式のInnovator認定結果 ↗" : "Official JPHACKS Innovator results ↗"}
+                </a>
+              )}
+            </LargeCard>
           ))}
         </div>
       </Section>
@@ -277,26 +278,6 @@ export default function Home() {
             </TimelineItem>
           ))}
         </Timeline>
-      </Section>
-
-      <Section id="awards" title={t.awardsTitle} tone="gray">
-        <div className="grid gap-5 lg:grid-cols-3">
-          {t.awards.map((award) => (
-            <LargeCard key={award.title}>
-              {award.period && <p className="text-sm font-black text-black">{award.period}</p>}
-              <h3 className="mt-3 text-2xl font-black text-black">
-                {award.title}
-              </h3>
-              <p className="mt-4 leading-8 text-black">{award.body}</p>
-              {"url" in award && award.url && (
-                <a href={award.url} target="_blank" rel="noreferrer"
-                  className="mt-3 inline-block font-bold text-blue-950 underline underline-offset-4">
-                  {lang === "ja" ? "JPHACKS公式のInnovator認定結果 ↗" : "Official JPHACKS Innovator results ↗"}
-                </a>
-              )}
-            </LargeCard>
-          ))}
-        </div>
       </Section>
 
       <Section id="activities" title={t.activitiesTitle} tone="gray">

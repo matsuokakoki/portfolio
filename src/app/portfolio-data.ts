@@ -13,11 +13,10 @@ export const content = {
   ja: {
     nav: [
       "About",
-      "Education",
       "Experience",
+      "Awards",
       "Projects",
       "International",
-      "Awards",
       "Activities",
       "Skills",
       "Contact",
@@ -27,7 +26,7 @@ export const content = {
     aboutTitle: "About",
     aboutText:
       "幅広い分野への好奇心を大切にし、Web開発、バックエンド、インフラ、AI、英語でのコミュニケーションを実践を通して学んでいます。現在は、AIエージェントや大規模言語モデルの評価に加え、コンピュータサイエンスと経済・社会の接点にも関心を持っています。技術的な専門性を軸に、国際的な視野と多様な分野への理解を深め、異なる背景を持つ人々と協働しながら価値を生み出せる人材を目指しています。",
-educationTitle: "Education",
+
 education: {
   school: "名古屋大学",
   period: "2024年4月 – 2028年3月卒業予定",
@@ -273,11 +272,10 @@ skillGroups: [
   en: {
     nav: [
       "About",
-      "Education",
       "Experience",
+      "Awards",
       "Projects",
       "International",
-      "Awards",
       "Activities",
       "Skills",
       "Contact",
@@ -288,7 +286,6 @@ skillGroups: [
     aboutText:
       "I learn web development, backend systems, infrastructure, AI, and English communication through hands-on work and curiosity across fields. I am interested in AI agents, large language model evaluation, and how computer science connects with economics and society. I aim to build technical expertise, broaden my international perspective, and work with people from different backgrounds to create value.",
 
-    educationTitle: "Education",
     education: {
       school: "Nagoya University",
       period: "Apr 2024 – Expected Mar 2028",
@@ -534,61 +531,6 @@ skillGroups: [
 
 export const projects = [
   {
-    name: "Mean-Field MPC for Serverless Workloads",
-    photos: ["mpc-results.png"],
-    url: "https://github.com/matsuokakoki/mean-field-mpc",
-    ja: [
-      "需要予測・mean-fieldモデル・有限サーバーのキューシミュレーションを統合し、バースト性のあるサーバーレスワークロード向けキャパシティ制御を評価。Docker Composeで再現可能な実装を公開",
-      "高負荷シナリオでは、リソース使用量が同程度の条件で、EWMAベースのMF-MPCが反応型制御よりシミュレーション上のp95待ち時間を56.7%削減。実サービスでの性能を示す結果ではないことも明記",
-    ],
-    en: [
-      "Combined demand forecasting, a mean-field model, and finite-server queue simulation to study capacity control for bursty serverless workloads; published a reproducible Docker Compose setup",
-      "In a high-load simulation with comparable resource use, EWMA-based MF-MPC reduced p95 wait time by 56.7% versus reactive control. This does not establish performance on a live Azure service",
-    ],
-    tags: ["Python", "Gaussian Process", "Queueing", "Docker"],
-  },
-  {
-    name: "Career Form Autofill",
-    url: "https://github.com/matsuokakoki/career-form-autofill",
-    ja: [
-      "応募フォームのHTML属性・ラベル・周辺テキストから入力欄を推定し、保存済みプロフィールの候補を提示するChrome拡張機能を開発",
-      "推定の確度をプレビューし、利用者が選んだ項目だけを入力。自動送信は行わず、LLMによる補助判定でもプロフィール値は送信しない設計",
-    ],
-    en: [
-      "Built a Chrome extension that infers application form fields from HTML attributes, labels, and nearby text, then suggests values from a saved profile",
-      "Shows confidence-scored suggestions and fills only user-selected fields. It never auto-submits forms or sends profile values to an optional LLM classifier",
-    ],
-    tags: ["Chrome Extension", "JavaScript", "UX", "Privacy"],
-  },
-  {
-    name: "Extreme Hanafuda",
-    url: "https://github.com/matsuokakoki/hanahuda",
-    ja: [
-      "2人で対戦できる花札Webゲームを開発し、ブラウザで遊べる形で公開",
-      "ゲームのルールをFirebaseから独立したTypeScriptの処理に分け、ゲーム進行とFirestoreを使った状態同期を実装",
-    ],
-    en: [
-      "Built and published a playable two-player Hanafuda web game",
-      "Separated game rules into a Firebase-independent TypeScript engine and implemented game progression with Firestore-backed state synchronization",
-    ],
-    tags: ["TypeScript", "React", "Firebase", "Game Development"],
-  },
-  {
-    name: "IFC/BIM LoRA Experiment",
-    publicUrl: "https://zenn.dev/onestruction/articles/70daae53d48f02",
-    publicLabel: { ja: "技術記事を読む", en: "Read the technical article" },
-    url: "https://github.com/matsuokakoki/ifc-bim-llm-finetuning",
-    ja: [
-      "IFC/BIMに関する質問応答を対象にGemma 3 1BをLoRAで追加学習。学習・評価の手順、測定結果、出力例と失敗ケースを公開",
-      "独立した900件で回答損失を評価し、別の50件の生成比較ではROUGE-Lが0.0973から0.1636、BLEUが0.0174から0.0502に変化。これらの指標だけでは事実の正確さを保証できないことも記載",
-    ],
-    en: [
-      "Fine-tuned Gemma 3 1B with LoRA for IFC/BIM question answering and published the training/evaluation workflow, measurements, output examples, and failure cases",
-      "Measured answer loss on 900 separate examples; on a separate 50-generation comparison, ROUGE-L changed from 0.0973 to 0.1636 and BLEU from 0.0174 to 0.0502. These metrics alone do not establish factual accuracy",
-    ],
-    tags: ["Python", "Gemma 3", "LoRA", "LLM Evaluation"],
-  },
-  {
     name: "nigeyo",
     slideDeck: "nigeyo",
     slidesPdf: "/nigeyo-slides.pdf",
@@ -644,5 +586,47 @@ export const projects = [
       "I spoke at the launch webinar on November 26, 2026, where I explained the evaluation results and how to choose AI models for different tasks.",
     ],
     tags: ["Python", "vLLM", "Hugging Face", "LLM Evaluation"],
+  },
+  {
+    name: "Mean-Field MPC for Serverless Workloads",
+    photos: ["mpc-results.png"],
+    url: "https://github.com/matsuokakoki/mean-field-mpc",
+    ja: [
+      "需要予測・mean-fieldモデル・有限サーバーのキューシミュレーションを統合し、バースト性のあるサーバーレスワークロード向けキャパシティ制御を評価。Docker Composeで再現可能な実装を公開",
+      "高負荷シナリオでは、リソース使用量が同程度の条件で、EWMAベースのMF-MPCが反応型制御よりシミュレーション上のp95待ち時間を56.7%削減。実サービスでの性能を示す結果ではないことも明記",
+    ],
+    en: [
+      "Combined demand forecasting, a mean-field model, and finite-server queue simulation to study capacity control for bursty serverless workloads; published a reproducible Docker Compose setup",
+      "In a high-load simulation with comparable resource use, EWMA-based MF-MPC reduced p95 wait time by 56.7% versus reactive control. This does not establish performance on a live Azure service",
+    ],
+    tags: ["Python", "Gaussian Process", "Queueing", "Docker"],
+  },
+  {
+    name: "IFC/BIM LoRA Experiment",
+    publicUrl: "https://zenn.dev/onestruction/articles/70daae53d48f02",
+    publicLabel: { ja: "技術記事を読む", en: "Read the technical article" },
+    url: "https://github.com/matsuokakoki/ifc-bim-llm-finetuning",
+    ja: [
+      "IFC/BIMに関する質問応答を対象にGemma 3 1BをLoRAで追加学習。学習・評価の手順、測定結果、出力例と失敗ケースを公開",
+      "独立した900件で回答損失を評価し、別の50件の生成比較ではROUGE-Lが0.0973から0.1636、BLEUが0.0174から0.0502に変化。これらの指標だけでは事実の正確さを保証できないことも記載",
+    ],
+    en: [
+      "Fine-tuned Gemma 3 1B with LoRA for IFC/BIM question answering and published the training/evaluation workflow, measurements, output examples, and failure cases",
+      "Measured answer loss on 900 separate examples; on a separate 50-generation comparison, ROUGE-L changed from 0.0973 to 0.1636 and BLEU from 0.0174 to 0.0502. These metrics alone do not establish factual accuracy",
+    ],
+    tags: ["Python", "Gemma 3", "LoRA", "LLM Evaluation"],
+  },
+  {
+    name: "Career Form Autofill",
+    url: "https://github.com/matsuokakoki/career-form-autofill",
+    ja: [
+      "応募フォームのHTML属性・ラベル・周辺テキストから入力欄を推定し、保存済みプロフィールの候補を提示するChrome拡張機能を開発",
+      "推定の確度をプレビューし、利用者が選んだ項目だけを入力。自動送信は行わず、LLMによる補助判定でもプロフィール値は送信しない設計",
+    ],
+    en: [
+      "Built a Chrome extension that infers application form fields from HTML attributes, labels, and nearby text, then suggests values from a saved profile",
+      "Shows confidence-scored suggestions and fills only user-selected fields. It never auto-submits forms or sends profile values to an optional LLM classifier",
+    ],
+    tags: ["Chrome Extension", "JavaScript", "UX", "Privacy"],
   },
 ] as const;
