@@ -69,6 +69,7 @@ education: {
     role: "NUOCW Web運用スタッフ",
     org: "名古屋大学 / サーバーサイド班",
         siteUrl: "https://ocw.nagoya-u.jp/",
+        photo: "nuocw-homepage.png",
         period: "2025年 – 現在",
         points: [
           "約8名のサーバーサイド班で継続運用中のOpenCourseWareのバックエンド・インフラを保守・改善し、コードレビューやチーム全体のタスク管理を担当",
@@ -337,6 +338,7 @@ skillGroups: [
         role: "NUOCW Web Operations Staff",
         org: "Nagoya University / Server-side Team",
         siteUrl: "https://ocw.nagoya-u.jp/",
+        photo: "nuocw-homepage.png",
         period: "2025 – Present",
         points: [
           "Maintain the OpenCourseWare backend and infrastructure in an approximately eight-member server-side team, contributing to code reviews and team-wide task management",
