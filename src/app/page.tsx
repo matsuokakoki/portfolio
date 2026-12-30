@@ -1,13 +1,158 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { ReactNode } from "react";
 import Image from "next/image";
 import { content, profile, projects } from "./portfolio-data";
-import { HeroLetters, HeroMotion } from "./hero-motion";
 import { SlideViewer, type Deck } from "./slide-viewer";
 
 type Lang = "ja" | "en";
+
+
+// All motion is derived from scroll position, never elapsed time.
+const scrollPhase = (progress: number, start: number, end: number) => {
+  const x = Math.max(0, Math.min(1, (progress - start) / (end - start)));
+  return x * x * (3 - 2 * x);
+};
+
+function CinematicHero({ lang }: { lang: Lang }) {
+  const sectionRef = useRef<HTMLElement>(null);
+  const stageRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const section = sectionRef.current;
+    const stage = stageRef.current;
+    if (!section || !stage) return;
+
+    const header = section.previousElementSibling;
+    const motionPreference = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let frame = 0;
+    let headerHeight = 0;
+
+    const syncHeader = () => {
+      headerHeight = header?.getBoundingClientRect().height ?? 0;
+      section.style.setProperty("--header-height", headerHeight + "px");
+    };
+
+    const paint = () => {
+      frame = 0;
+      const range = Math.max(1, section.offsetHeight - stage.offsetHeight);
+      const p = motionPreference.matches ? 0 : Math.max(0, Math.min(1, (headerHeight - section.getBoundingClientRect().top) / range));
+
+      // Image moves first; each text layer follows its own scroll interval.
+      const image = scrollPhase(p, 0, 0.78);
+      const japanese = scrollPhase(p, 0.16, 0.61);
+      const english = scrollPhase(p, 0.34, 0.83);
+      const affiliation = scrollPhase(p, 0.52, 0.88);
+      const fade = scrollPhase(p, 0.81, 1);
+      const endShade = scrollPhase(p, 0.76, 1);
+
+      stage.style.setProperty("--photo-scale", String(1 + image * 0.43));
+      stage.style.setProperty("--photo-x", (-image * 4).toFixed(3) + "vw");
+      stage.style.setProperty("--photo-y", (image * 6).toFixed(3) + "svh");
+      stage.style.setProperty("--jp-y", (-japanese * 29).toFixed(3) + "svh");
+      stage.style.setProperty("--en-y", (-english * 27).toFixed(3) + "svh");
+      stage.style.setProperty("--meta-y", (-affiliation * 24).toFixed(3) + "svh");
+      stage.style.setProperty("--title-opacity", String(1 - fade * 0.96));
+      stage.style.setProperty("--end-shade", String(endShade * 0.48));
+      stage.style.setProperty("--scroll-opacity", String(1 - scrollPhase(p, 0.02, 0.24)));
+    };
+
+    const schedule = () => {
+      if (!frame) frame = requestAnimationFrame(paint);
+    };
+    const resize = () => {
+      syncHeader();
+      schedule();
+    };
+    resize();
+    const observer = new ResizeObserver(resize);
+    if (header) observer.observe(header);
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", resize, { passive: true });
+    motionPreference.addEventListener("change", schedule);
+
+    return () => {
+      cancelAnimationFrame(frame);
+      observer.disconnect();
+      window.removeEventListener("scroll", schedule);
+      window.removeEventListener("resize", resize);
+      motionPreference.removeEventListener("change", schedule);
+    };
+  }, []);
+
+  return (
+    <section
+      id="top"
+      ref={sectionRef}
+      className="relative h-[195svh] scroll-mt-20 bg-[#171512] motion-reduce:h-auto"
+    >
+      <div
+        ref={stageRef}
+        className="sticky top-[var(--header-height,72px)] isolate overflow-hidden text-white motion-reduce:relative motion-reduce:top-0"
+        style={{
+          height: "calc(100svh - var(--header-height, 72px))",
+        }}
+      >
+        <div
+          className="absolute inset-0 origin-[65%_48%] will-change-transform motion-reduce:will-change-auto"
+          style={{ transform: "translate3d(var(--photo-x, 0vw), var(--photo-y, 0svh), 0) scale(var(--photo-scale, 1))" }}
+        >
+          <Image
+            src="/profile.jpg"
+            alt={lang === "ja" ? "夕暮れの海を眺める松岡功樹" : "Koki Matsuoka looking out over the sea at sunset"}
+            fill
+            priority
+            sizes="100vw"
+            className="object-cover object-[52%_45%] sm:object-[50%_45%]"
+          />
+        </div>
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0"
+          style={{ background: "linear-gradient(0deg, rgba(12,11,10,.92) 0%, rgba(12,11,10,.54) 28%, rgba(12,11,10,.14) 68%, rgba(12,11,10,.07) 100%)" }}
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 bg-[#171512]"
+          style={{ opacity: "var(--end-shade, 0)" }}
+        />
+        <div
+          className="absolute inset-x-[6%] bottom-[12%] z-10 sm:inset-x-[7%] sm:bottom-[12%]"
+          style={{ opacity: "var(--title-opacity, 1)" }}
+        >
+          <h1 className="font-normal">
+            <span
+              className="mb-3 block text-[clamp(1.4rem,3.1vw,3.7rem)] leading-tight font-medium tracking-[0.19em] sm:mb-5"
+              style={{ transform: "translate3d(0,var(--jp-y, 0svh),0)", textShadow: "0 2px 22px rgba(0,0,0,.35)" }}
+            >
+              {profile.nameJapanese}
+            </span>
+            <span
+              className="block max-w-full text-[clamp(3.2rem,13vw,5.4rem)] leading-[0.9] tracking-[-0.065em] sm:text-[clamp(3.5rem,9.6vw,10rem)]"
+              style={{ fontFamily: 'Georgia, "Times New Roman", serif', transform: "translate3d(0,var(--en-y, 0svh),0)", textShadow: "0 3px 24px rgba(0,0,0,.3)" }}
+            >
+              {profile.nameRomanized}
+            </span>
+          </h1>
+          <p
+            className="mt-5 text-[clamp(.9rem,1.35vw,1.35rem)] leading-relaxed font-medium tracking-[0.035em] text-white/90 sm:mt-7"
+            style={{ transform: "translate3d(0,var(--meta-y, 0svh),0)" }}
+          >
+            {profile.university} · Japan
+          </p>
+        </div>
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute right-[6%] bottom-[3.5%] z-20 flex items-center gap-3 text-xs font-medium tracking-[0.16em] text-white/85 motion-reduce:hidden sm:right-[7%]"
+          style={{ opacity: "var(--scroll-opacity, 1)" }}
+        >
+          SCROLL <span className="inline-block text-lg leading-none">↓</span>
+        </div>
+      </div>
+    </section>
+  );
+}
 
 export default function Home() {
   const [lang, setLang] = useState<Lang>("ja");
@@ -65,31 +210,7 @@ export default function Home() {
         </div>
       </header>
 
-      <section id="top" className="scroll-mt-20 border-b border-black/10">
-        <HeroMotion lang={lang}>
-          <div className="relative mx-auto grid min-h-[min(72svh,680px)] max-w-7xl items-center gap-8 px-6 py-14 sm:px-10 lg:grid-cols-[300px_minmax(0,1fr)] lg:gap-16 lg:py-20">
-            <div className="relative order-2 mx-auto aspect-[4/5] w-full max-w-56 overflow-hidden bg-gray-100 sm:max-w-72 lg:order-1 lg:mx-0 lg:max-w-none">
-              <Image
-                src="/profile.jpg"
-                alt={profile.name}
-                fill
-                sizes="(max-width: 639px) 224px, (max-width: 1023px) 288px, 300px"
-                priority
-                className="object-cover"
-              />
-            </div>
-
-            <div className="hero-identity order-1 min-w-0 text-blue-950 lg:order-2">
-              <h1 className="font-black tracking-tight">
-                <span className="hero-reveal block text-[clamp(3rem,7vw,6.5rem)] leading-none"><HeroLetters text={profile.nameJapanese} /></span>
-                <span className="hero-reveal mt-3 block text-[clamp(1.85rem,4vw,3.5rem)] leading-tight"><HeroLetters text={profile.nameRomanized} /></span>
-              </h1>
-              <p className="hero-reveal mt-7 text-lg font-semibold sm:text-xl"><HeroLetters text={`${profile.university}, Japan`} /></p>
-              <p className="hero-reveal mt-2 text-sm font-medium tracking-[0.12em]"><HeroLetters text={t.location} /></p>
-            </div>
-          </div>
-        </HeroMotion>
-      </section>
+      <CinematicHero lang={lang} />
 
       <Section id="about" title={t.aboutTitle} tone="gray">
         <div className="grid gap-6 lg:grid-cols-[0.8fr_1.2fr]">
