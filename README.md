@@ -1,8 +1,6 @@
 # Koki Matsuoka — Portfolio
 
-## 紹介動画
-
-https://github.com/user-attachments/assets/4121f927-ac6a-4b04-8aba-138726883e90
+**[公開サイトを開く](https://koki-matsuoka-portfolio.vercel.app/)**
 
 Software Engineer / ML Engineer を志望する松岡功樹の日本語・英語ポートフォリオです。経歴の概要から、公開コードと実験記録へ進めます。
 
@@ -10,7 +8,6 @@ Software Engineer / ML Engineer を志望する松岡功樹の日本語・英語
 
 **Stack:** Next.js 16, React 19, TypeScript, Tailwind CSS.
 
-**Verified deployment:** https://portfolio-88lo85s8l-koki-matsuoka-portfolio.vercel.app/ （2026-09-23にブラウザで表示確認。旧URLは404）
 
 ## Public projects
 
