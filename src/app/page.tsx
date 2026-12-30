@@ -154,8 +154,84 @@ function CinematicHero({ lang }: { lang: Lang }) {
   );
 }
 
+// Content reveals are driven by viewport position, not a timer.
+function usePortfolioScrollReveals(lang: Lang) {
+  useEffect(() => {
+    const targets = Array.from(document.querySelectorAll<HTMLElement>("[data-scroll-reveal]"));
+    const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const last = new WeakMap<HTMLElement, number>();
+    let frame = 0;
+
+    const clear = (element: HTMLElement) => {
+      element.style.removeProperty("transform");
+      element.style.removeProperty("opacity");
+      element.style.removeProperty("clip-path");
+      last.delete(element);
+    };
+
+    const paint = () => {
+      frame = 0;
+      if (preference.matches) {
+        targets.forEach(clear);
+        return;
+      }
+      const vh = window.innerHeight;
+      const mobile = window.innerWidth < 640;
+      const remaining = document.documentElement.scrollHeight - window.scrollY - vh;
+      const end = 1 - scrollPhase(remaining, 0, 190);
+      // Read positions before updating composited properties.
+      const measurements = targets.map((element, index) => {
+        const kind = element.dataset.scrollReveal;
+        const rect = element.getBoundingClientRect();
+        const stagger = kind === "heading" || kind === "photo" || mobile ? 0 : (index % 3) * 25;
+        const distance = Math.min(vh * (kind === "photo" ? 0.38 : 0.32), kind === "photo" ? 320 : 275);
+        const byPosition = Math.max(0, Math.min(1, (vh - rect.top - stagger) / Math.max(1, distance)));
+        const visible = rect.top < vh && rect.bottom > 0;
+        const focused = element.contains(document.activeElement);
+        const progress = focused ? 1 : Math.max(byPosition, visible ? end : 0);
+        return { element, kind, index, amount: Math.round(scrollPhase(progress, 0, 1) * 1000) / 1000 };
+      });
+      for (const { element, kind, index, amount } of measurements) {
+        if (last.get(element) === amount) continue;
+        last.set(element, amount);
+        if (kind === "photo") {
+          element.style.clipPath = amount === 1 ? "none" : "inset(0 " + ((1 - amount) * 100).toFixed(1) + "% 0 0)";
+          element.style.opacity = String(0.35 + amount * 0.65);
+          continue;
+        }
+        const direction = kind === "heading" || mobile || index % 2 === 0 ? -1 : 1;
+        const travel = mobile ? 30 : kind === "heading" ? 88 : 64;
+        element.style.transform = amount === 1 ? "none" : "translate3d(" + (direction * travel * (1 - amount)).toFixed(2) + "px, 0, 0)";
+        element.style.opacity = String(0.15 + amount * 0.85);
+      }
+    };
+
+    const schedule = () => {
+      if (!frame) frame = requestAnimationFrame(paint);
+    };
+    paint();
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", schedule, { passive: true });
+    document.addEventListener("focusin", schedule);
+    preference.addEventListener("change", schedule);
+    const observer = new ResizeObserver(schedule);
+    observer.observe(document.body);
+
+    return () => {
+      cancelAnimationFrame(frame);
+      observer.disconnect();
+      window.removeEventListener("scroll", schedule);
+      window.removeEventListener("resize", schedule);
+      document.removeEventListener("focusin", schedule);
+      preference.removeEventListener("change", schedule);
+      targets.forEach(clear);
+    };
+  }, [lang]);
+}
+
 export default function Home() {
   const [lang, setLang] = useState<Lang>("ja");
+  usePortfolioScrollReveals(lang);
   const t = content[lang];
   const currentYear = new Date().getFullYear();
 
@@ -272,7 +348,8 @@ export default function Home() {
           {projects.map((project) => (
             <article
               key={project.name}
-              className="border border-black border-t-4 border-t-blue-950 bg-white p-6 transition hover:bg-gray-100"
+              data-scroll-reveal="card"
+              className="border border-black border-t-4 border-t-blue-950 bg-white p-6 transition-colors hover:bg-gray-100"
             >
               <h3 className="text-2xl font-black">{project.name}</h3>
               {"video" in project && (
@@ -436,9 +513,9 @@ export default function Home() {
         </div>
       </Section>
 
-      <section id="contact" className="border-t border-black/10 bg-white">
+      <section id="contact" className="overflow-x-clip border-t border-black/10 bg-white">
         <div className="mx-auto max-w-7xl px-5 py-20">
-          <div className="border-2 border-blue-950 bg-blue-950/10 p-8 md:p-12">
+          <div data-scroll-reveal="heading" className="border-2 border-blue-950 bg-blue-950/10 p-8 md:p-12">
             <div className="max-w-3xl">
               <p className="text-sm font-black uppercase tracking-[0.25em] text-black">
                 Contact
@@ -498,12 +575,12 @@ function Section({
   return (
     <section
       id={id}
-      className={`border-b border-black/10 ${
+      className={`overflow-x-clip border-b border-black/10 ${
         tone === "gray" ? "bg-gray-100" : "bg-white"
       }`}
     >
       <div className="mx-auto max-w-7xl px-5 py-20">
-        <div className="mb-10 max-w-3xl border-l-4 border-blue-950 pl-5">
+        <div data-scroll-reveal="heading" className="mb-10 max-w-3xl border-l-4 border-blue-950 pl-5">
           <p className="text-sm font-black uppercase tracking-[0.25em] text-black">
             {id}
           </p>
@@ -528,7 +605,7 @@ function FeatureCard({
   body: string;
 }) {
   return (
-    <div className="border border-black bg-white p-6 transition hover:bg-gray-200">
+    <div data-scroll-reveal="card" className="border border-black bg-white p-6 transition-colors hover:bg-gray-200">
       <p className="text-sm font-black text-black">{num}</p>
       <h3 className="mt-4 text-xl font-black text-black">{title}</h3>
       <p className="mt-3 text-sm leading-7 text-black">{body}</p>
@@ -538,7 +615,7 @@ function FeatureCard({
 
 function LargeCard({ children }: { children: ReactNode }) {
   return (
-    <div className="border border-black border-t-4 border-t-blue-950 bg-white p-6 transition hover:bg-blue-950/5">
+    <div data-scroll-reveal="card" className="border border-black border-t-4 border-t-blue-950 bg-white p-6 transition-colors hover:bg-blue-950/5">
       {children}
     </div>
   );
@@ -560,7 +637,6 @@ const photoLabels: Record<string, [string, string]> = {
   "nus-welcome-2026.jpg": ["2026年のNUS学生受け入れ時の集合写真", "Group photo from the 2026 NUS student visit"],
   "nus-welcome-2025.jpg": ["2025年に名古屋大学でNUSの学生を迎えた際の集合写真", "Group photo welcoming NUS students to Nagoya University in 2025"],
   "loop2life-kit.jpg": ["ワークショップの教材キット", "Workshop materials kit"],
-  "aus-event.jpg": ["AUSの会場", "Venue of the Asian Undergraduate Symposium"],
   "aus-presentation.jpg": ["AUSでのプロジェクト発表", "Project presentation at the Asian Undergraduate Symposium"],
   "line-yahoo.jpg": ["LINEヤフーのオフィスにて", "At the LY Corporation office"],
 };
@@ -579,7 +655,7 @@ function ProjectPhotos({ files, lang }: { files: readonly string[]; lang: Lang }
         const src = `/project-media/${file}`;
         const alt = photoLabels[file][lang === "ja" ? 0 : 1];
         return (
-          <a key={file} href={src} target="_blank" rel="noreferrer" className="block border border-black/15 bg-white">
+          <a key={file} data-scroll-reveal="photo" href={src} target="_blank" rel="noreferrer" className="block border border-black/15 bg-white">
             <Image src={src} alt={alt} width={1200} height={800}
               sizes={largeGallery
                 ? "(max-width: 767px) 42vw, (max-width: 1280px) 30vw, 380px"
@@ -618,7 +694,7 @@ function ExperienceCard({
   lang: Lang;
 }) {
   return (
-    <article className="border border-black border-t-4 border-t-blue-950 bg-white p-6 transition hover:bg-blue-950/5">
+    <article data-scroll-reveal="card" className="border border-black border-t-4 border-t-blue-950 bg-white p-6 transition-colors hover:bg-blue-950/5">
       <p className="text-sm font-black text-black">{item.period}</p>
       <h3 className="mt-3 text-2xl font-black text-black">{item.role}</h3>
       <p className="mt-2 font-medium text-black">{item.org}</p>
@@ -690,7 +766,7 @@ function TimelineItem({ children }: { children: ReactNode }) {
   return (
     <div className="relative md:pl-12">
       <div className="absolute left-[10px] top-7 hidden h-3 w-3 bg-black md:block" />
-      <div className="border border-black bg-white p-6">{children}</div>
+      <div data-scroll-reveal="card" className="border border-black bg-white p-6">{children}</div>
     </div>
   );
 }

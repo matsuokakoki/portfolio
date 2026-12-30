@@ -175,7 +175,7 @@ education: {
       },
       {
         title: "Asian Undergraduate Symposium",
-        photos: ["aus-event.jpg", "aus-presentation.jpg"],
+        photos: ["aus-presentation.jpg"],
         org: "National University of Singapore",
         period: "2026年7月6日〜18日",
         metrics: [["300人以上", "参加学生"], ["約40チーム", "参加チーム"], ["Top 3", "最終ピッチ"]],
@@ -434,7 +434,7 @@ skillGroups: [
       },
       {
         title: "Asian Undergraduate Symposium",
-        photos: ["aus-event.jpg", "aus-presentation.jpg"],
+        photos: ["aus-presentation.jpg"],
         org: "National University of Singapore",
         period: "July 6–18, 2026",
         metrics: [["300+", "Participants"], ["About 40", "Teams"], ["Top 3", "Final pitch"]],
