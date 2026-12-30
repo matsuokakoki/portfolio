@@ -1,5 +1,9 @@
 # Koki Matsuoka — Portfolio
 
+## 紹介動画
+
+https://github.com/user-attachments/assets/4121f927-ac6a-4b04-8aba-138726883e90
+
 Software Engineer / ML Engineer を志望する松岡功樹の日本語・英語ポートフォリオです。経歴の概要から、公開コードと実験記録へ進めます。
 
 **Status:** Public repositoryとして公開中。掲載内容は本人の経歴と、リンク先の公開成果物に基づきます。
