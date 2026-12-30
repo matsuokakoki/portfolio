@@ -533,7 +533,7 @@ export const projects = [
   {
     name: "nigeyo",
     slideDeck: "nigeyo",
-    slidesPdf: "/nigeyo-slides.pdf",
+    slidesPdf: { ja: "/nigeyo-slides.pdf", en: "/nigeyo-slides-en.pdf" },
     video: {
       ja: { src: "nigeyo-demo.mp4", poster: "nigeyo-poster.jpg", label: "nigeyoのデモ動画" },
       en: { src: "nigeyo-demo.mp4", poster: "nigeyo-poster.jpg", label: "nigeyo demo video" },

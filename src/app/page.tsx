@@ -369,8 +369,8 @@ export default function Home() {
                 <SlideViewer deck={project.slideDeck} title={project.name} lang={lang} />
               )}
               {"slidesPdf" in project && (
-                <a href={project.slidesPdf} className="mt-2 inline-block text-sm font-bold underline">
-                  {lang === "ja" ? "発表資料のPDF" : "Presentation PDF (Japanese)"}
+                <a href={project.slidesPdf[lang]} className="mt-2 inline-block text-sm font-bold underline">
+                  {lang === "ja" ? "発表資料のPDF" : "Presentation PDF"}
                 </a>
               )}
               <ul className="mt-5 space-y-3 text-black">
