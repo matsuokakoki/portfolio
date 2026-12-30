@@ -354,14 +354,15 @@ export default function Home() {
               <h3 className="text-2xl font-black">{project.name}</h3>
               {"video" in project && (
                 <video
-                  aria-label={lang === "ja" ? "nigeyoのデモ動画" : "nigeyo demo video"}
+                  key={project.video[lang].src}
+                  aria-label={project.video[lang].label}
                   className="mt-5 aspect-video w-full bg-black"
                   controls
                   playsInline
                   preload="none"
-                  poster="/project-media/nigeyo-poster.jpg"
+                  poster={`/project-media/${project.video[lang].poster}`}
                 >
-                  <source src="/project-media/nigeyo-demo.mp4" type="video/mp4" />
+                  <source src={`/project-media/${project.video[lang].src}`} type="video/mp4" />
                 </video>
               )}
               {"slideDeck" in project && (

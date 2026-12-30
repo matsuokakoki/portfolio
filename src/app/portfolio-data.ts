@@ -534,7 +534,10 @@ export const projects = [
     name: "nigeyo",
     slideDeck: "nigeyo",
     slidesPdf: "/nigeyo-slides.pdf",
-    video: true,
+    video: {
+      ja: { src: "nigeyo-demo.mp4", poster: "nigeyo-poster.jpg", label: "nigeyoのデモ動画" },
+      en: { src: "nigeyo-demo.mp4", poster: "nigeyo-poster.jpg", label: "nigeyo demo video" },
+    },
     url: "https://github.com/wos-team/nigeyo",
     ja: [
       "外国人留学生など、日本での地震や避難に不慣れな人が、地震発生時の行動を学べるiPhone向けの防災・避難訓練アプリです。",
@@ -551,6 +554,10 @@ export const projects = [
   {
     name: "Hayo",
     slideDeck: "hayo",
+    video: {
+      ja: { src: "hayo-intro-ja.mp4", poster: "hayo-intro-ja.jpg", label: "Hayoの紹介動画（日本語）" },
+      en: { src: "hayo-intro-en.mp4", poster: "hayo-intro-en.jpg", label: "Hayo introduction video (English)" },
+    },
     url: "https://github.com/wos-team/hayo",
     ja: [
       "グループの待ち合わせを支援するiOSアプリです。集合場所まで移動するメンバーの位置を、グループ内の地図で共有できます。",
