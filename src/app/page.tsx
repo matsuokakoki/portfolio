@@ -436,7 +436,29 @@ export default function Home() {
               {"role" in item && item.role && (
                 <p className="mt-2 text-sm font-bold text-blue-950">{item.role}</p>
               )}
-              {"metrics" in item && item.metrics && (
+              {"metrics" in item && item.metrics && item.title === "Asian Undergraduate Symposium" && (
+                <div className="mt-5 grid w-full max-w-[500px] grid-cols-[minmax(0,1fr)_minmax(0,1fr)] items-stretch gap-3">
+                  <dl className="grid min-w-0 grid-rows-3 gap-2 sm:gap-3">
+                    {item.metrics.map(([value, label]) => (
+                      <div key={label} className="flex min-w-0 flex-col-reverse justify-center gap-1 border border-black/20 bg-gray-100 p-2 sm:p-3">
+                        <dt className="text-xs leading-snug text-black sm:text-sm">{label}</dt>
+                        <dd className="text-base font-black leading-tight text-blue-950 sm:text-xl">{value}</dd>
+                      </div>
+                    ))}
+                  </dl>
+                  <a href="/project-media/aus-presentation.jpg" target="_blank" rel="noreferrer" data-scroll-reveal="photo" className="block self-center border border-black/15 bg-white">
+                    <Image
+                      src="/project-media/aus-presentation.jpg"
+                      alt={photoLabels["aus-presentation.jpg"][lang === "ja" ? 0 : 1]}
+                      width={960}
+                      height={1280}
+                      sizes="(max-width: 600px) 42vw, 250px"
+                      className="h-auto w-full"
+                    />
+                  </a>
+                </div>
+              )}
+              {"metrics" in item && item.metrics && item.title !== "Asian Undergraduate Symposium" && (
                 <dl className="mt-5 grid grid-cols-2 gap-3 md:grid-cols-4">
                   {item.metrics.map(([value, label]) => (
                     <div key={label} className="flex flex-col-reverse gap-1 border border-black/20 bg-gray-100 p-3 sm:p-4">
@@ -454,7 +476,7 @@ export default function Home() {
                   </li>
                 ))}
               </ul>
-              {"photos" in item && item.photos && <ProjectPhotos files={item.photos} lang={lang} />}
+              {"photos" in item && item.photos && item.title !== "Asian Undergraduate Symposium" && <ProjectPhotos files={item.photos} lang={lang} />}
               {"siteUrl" in item && item.siteUrl && (
                 <a href={item.siteUrl} target="_blank" rel="noreferrer"
                   className="mt-5 mr-4 inline-block text-sm font-bold text-blue-950 underline underline-offset-4">
