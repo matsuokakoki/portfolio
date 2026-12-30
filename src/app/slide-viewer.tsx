@@ -37,7 +37,7 @@ export function SlideViewer({
       className="mt-5 overflow-hidden border border-black/20 bg-white"
     >
       <p className="border-b border-black/10 px-3 py-2 text-sm font-bold">
-        {isJapanese ? "発表スライド" : deck === "nigeyo" ? "Presentation slides (Japanese)" : "Presentation slides"}
+        {isJapanese ? "発表スライド" : "Presentation slides"}
       </p>
       <div
         className="bg-gray-100"
@@ -52,7 +52,7 @@ export function SlideViewer({
         }}
       >
         <Image
-          src={`/slides/${deck}${isJapanese || deck === "nigeyo" ? "" : "-en"}/${String(page).padStart(2, "0")}.jpg`}
+          src={`/slides/${deck}${isJapanese ? "" : "-en"}/${String(page).padStart(2, "0")}.jpg`}
           width={1600}
           height={900}
           sizes="(max-width: 767px) 90vw, (max-width: 1280px) 45vw, 560px"
