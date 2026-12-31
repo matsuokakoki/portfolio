@@ -539,6 +539,8 @@ export const projects = [
       en: { src: "nigeyo-demo.mp4", poster: "nigeyo-poster.jpg", label: "nigeyo demo video" },
     },
     url: "https://github.com/wos-team/nigeyo",
+    publicUrl: "https://wos-nagoya.com/",
+    publicLabel: { ja: "Team WoS 公式サイト", en: "Team WoS website" },
     ja: [
       "外国人留学生など、日本での地震や避難に不慣れな人が、地震発生時の行動を学べるiPhone向けの防災・避難訓練アプリです。",
       "ピクトグラムと日本語・英語・韓国語の案内を使い、Live Activityで地震・津波時の初動をロック画面に表示します。",
@@ -559,6 +561,8 @@ export const projects = [
       en: { src: "hayo-intro-en.mp4", poster: "hayo-intro-en.jpg", label: "Hayo introduction video (English)" },
     },
     url: "https://github.com/wos-team/hayo",
+    publicUrl: "https://wos-nagoya.com/",
+    publicLabel: { ja: "Team WoS 公式サイト", en: "Team WoS website" },
     ja: [
       "グループの待ち合わせを支援するiOSアプリです。集合場所まで移動するメンバーの位置を、グループ内の地図で共有できます。",
       "移動中はフォトミッションに参加でき、写真をグループ内で共有したり、集合後に到着ランキングを見たりできます。",
