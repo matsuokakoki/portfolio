@@ -8,6 +8,12 @@ import { SlideViewer, type Deck } from "./slide-viewer";
 
 type Lang = "ja" | "en";
 
+function localizedUrl(url: string, lang: Lang) {
+  return url === "https://ai.onestruction.com/leaderboard/ja/" && lang === "en"
+    ? "https://ai.onestruction.com/leaderboard/en/"
+    : url;
+}
+
 
 // All motion is derived from scroll position, never elapsed time.
 const scrollPhase = (progress: number, start: number, end: number) => {
@@ -389,7 +395,7 @@ export default function Home() {
               </div>
               {"photos" in project && <ProjectPhotos files={project.photos} lang={lang} />}
               {"publicUrl" in project && (
-                <a href={project.publicUrl} target="_blank" rel="noopener noreferrer"
+                <a href={localizedUrl(project.publicUrl, lang)} target="_blank" rel="noopener noreferrer"
                   className="mt-6 mr-3 inline-block border border-black bg-white px-4 py-2 text-sm font-black hover:bg-gray-200">
                   {project.publicLabel[lang]} ↗
                 </a>
@@ -398,7 +404,7 @@ export default function Home() {
                 <ul className="mt-3 flex flex-wrap gap-x-4 gap-y-2">
                   {project.relatedLinks.map(({ url, label }) => (
                     <li key={url}>
-                      <a href={url} target="_blank" rel="noopener noreferrer"
+                      <a href={localizedUrl(url, lang)} target="_blank" rel="noopener noreferrer"
                         className="text-sm font-bold text-blue-950 underline underline-offset-4">
                         {label[lang]} ↗
                       </a>
@@ -727,7 +733,7 @@ function ExperienceCard({
         <ul className="mt-5 flex flex-wrap gap-3">
           {item.links.map(({ url, label }) => (
             <li key={url}>
-              <a href={url} target="_blank" rel="noreferrer"
+              <a href={localizedUrl(url, lang)} target="_blank" rel="noreferrer"
                 className="font-bold text-blue-950 underline underline-offset-4">
                 {label} ↗
               </a>
