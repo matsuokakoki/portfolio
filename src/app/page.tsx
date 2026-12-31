@@ -289,7 +289,7 @@ export default function Home() {
       <CinematicHero lang={lang} />
 
       <Section id="about" title={t.aboutTitle} tone="gray">
-        <div className="grid gap-6 lg:grid-cols-[0.8fr_1.2fr]">
+        <div className="grid gap-6">
           <LargeCard>
             <p className="text-sm font-black uppercase tracking-[0.25em] text-black">
               Profile
@@ -307,11 +307,7 @@ export default function Home() {
             <p className="mt-5 leading-8 text-black">{t.aboutText}</p>
           </LargeCard>
 
-          <div className="grid gap-4 sm:grid-cols-2">
-            {t.features.map((feature) => (
-              <FeatureCard key={feature.num} {...feature} />
-            ))}
-          </div>
+
         </div>
       </Section>
 
@@ -615,24 +611,6 @@ function Section({
         {children}
       </div>
     </section>
-  );
-}
-
-function FeatureCard({
-  num,
-  title,
-  body,
-}: {
-  num: string;
-  title: string;
-  body: string;
-}) {
-  return (
-    <div data-scroll-reveal="card" className="border border-black bg-white p-6 transition-colors hover:bg-gray-200">
-      <p className="text-sm font-black text-black">{num}</p>
-      <h3 className="mt-4 text-xl font-black text-black">{title}</h3>
-      <p className="mt-3 text-sm leading-7 text-black">{body}</p>
-    </div>
   );
 }
 
